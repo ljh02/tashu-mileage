@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f8">
+  <title>타슈 · 시연용 프로토타입</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css?v=mileage-balance-label">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script defer src="stations.js"></script>
+  <script defer src="app.js?v=ontong-conversion-card-compact"></script>
+  <script defer src="courses.js"></script>
+  <script defer src="notices.js"></script>
+  <script defer src="vendor/dist/jsQR.js"></script>
+  <script defer src="rental.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3a6 6 0 0 0-6 6v3c0 1.5-.9 2.6-1.9 3.6A1.4 1.4 0 0 0 5 18h14a1.4 1.4 0 0 0 .9-2.4C18.9 14.6 18 13.5 18 12V9a6 6 0 0 0-6-6Zm-3 16a3 3 0 0 0 6 0Z"/><path d="M5 3C3.1 4.6 2 6.7 2 9m17-6c1.9 1.6 3 3.7 3 6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+    <symbol id="icon-simulation" viewBox="0 0 24 24"><path d="M3 4v16h18M6 13l5-5 4 3 5-6m-4 0h4v4"/></symbol>
+    <symbol id="icon-support" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2m-2 5c0 1.6-1.6 3-4 3h-2"/><rect x="2" y="12" width="5" height="7" rx="2"/><rect x="17" y="12" width="5" height="7" rx="2"/><path d="M12 22h2"/></symbol>
+    <symbol id="icon-weather" viewBox="0 0 24 24"><path d="M12 3v2M5 5l1.4 1.4M2 11h2m2 6 1.2-1.2M19 5l-1.4 1.4m-9 8.1a4.5 4.5 0 1 1 7-4.5"/><path d="M13 21a3.5 3.5 0 1 1 .6-7A4.5 4.5 0 0 1 22 16.2a2.5 2.5 0 0 1-.5 4.8Z"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M4 11V5h16m-4-4 4 4-4 4m4 4v6H4m4-4-4 4 4 4"/></symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+    <symbol id="icon-bike" viewBox="0 0 24 24"><circle cx="5" cy="17" r="3.5"/><circle cx="19" cy="17" r="3.5"/><path d="m5 17 4-8 4 8H5m8 0 3-7m-2-4h3l2 11M7 9h5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="icon-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0v3h3v3h3v-6h-3m-6-3h3m-3-3V6m9 6h-3m-6 9v-4"/></symbol>
+    <symbol id="rental-qr-mark" viewBox="0 0 16 16">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M0 0h5v5H0zm1 1v3h3V1zm1 1h1v1H2zm9-2h5v5h-5zm1 1v3h3V1zm1 1h1v1h-1zM0 11h5v5H0zm1 1v3h3v-3zm1 1h1v1H2zM8 0h2v1H8zM6 1h1v1h3v1H9v1H8V3H6zm0 3h1v1H6zm3 1h1v2H6V6h3zM0 6h1v2h1v1H1v1H0zm2 0h1v1H2zm2 0h1v2h2v1h1v1H6V9H4v1H3V8h1zm8 0h1v1h1V6h2v1h-1v1h-4V7h1zM9 8h1v2H9zm2 1h2v3h-1v-2h-1zm3 0h2v1h-2zm1 2h1v1h-1zM6 11h3v3h2v1H9v1H6v-1h2v-3H6zm0 2h1v1H6zm4-2h1v2h-1zm2 2h3v1h-2v2h-1zm2 2h2v1h-2z"/>
+    </symbol>
+    <symbol id="icon-flashlight" viewBox="0 0 24 24"><path d="M4 3h16v3H4zm1 3 3 4v9a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-9l3-4M8 18h8m0-6h2v3h-2"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M5 10h1m3 0h1m3 0h1m3 0h1M5 13h1m3 0h1m3 0h1m3 0h1m-8 2h6"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 21v-3a9 6 0 0 1 18 0v3z"/></symbol>
+    <symbol id="icon-profile-avatar" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="40" fill="#e0efff" stroke="none"/>
+      <circle cx="40" cy="27" r="15.5" fill="#4998ed" stroke="none"/>
+      <path d="M7.8 63.8a40 40 0 0 0 64.4 0C64.8 53.9 52.8 48 40 48S15.2 53.9 7.8 63.8Z" fill="#4998ed" stroke="none"/>
+    </symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M21 7V5a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2m19 6h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="icon-gift" viewBox="0 0 24 24"><path d="M4 10h16v11H4zM3 6h18v4H3zm9 0v15m0-15h-3a2 2 0 1 1 2-2l1 2Zm0 0h3a2 2 0 1 0-2-2z"/></symbol>
+    <symbol id="icon-menu-guide" viewBox="0 0 24 24"><path d="M20 15a8.5 8.5 0 1 0-4.5 5l4.5 1-1-4a8 8 0 0 0 1-2Z"/><path d="M8 10h7m-6 4h4" stroke="#ed8e2f"/></symbol>
+    <symbol id="icon-menu-bike" viewBox="0 0 24 24"><g stroke="#ed8e2f"><circle cx="5" cy="16.5" r="4"/><circle cx="19" cy="16.5" r="4"/></g><path d="m5 16.5 4.5-8 4 8H5m8.5 0 3-8.5M7.5 8.5h3m5-3h3l.5 11"/></symbol>
+    <symbol id="icon-menu-settings" viewBox="0 0 24 24"><path d="m10 2-.6 3a7 7 0 0 0-1.5.8L5 4.8 2.8 8.6 5.1 11a8 8 0 0 0 0 2L2.8 15.4 5 19.2l2.9-1a7 7 0 0 0 1.5.8l.6 3h4l.6-3a7 7 0 0 0 1.5-.8l2.9 1 2.2-3.8-2.3-2.4a8 8 0 0 0 0-2l2.3-2.4L19 4.8l-2.9 1a7 7 0 0 0-1.5-.8L14 2z"/><circle cx="12" cy="12" r="3.4" stroke="#ed8e2f"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 2c1-1 2-1 3 0l3 4c1 1 1 2 0 3l-2 2c1 2 3 4 5 5l2-2c1-1 2-1 3 0l3 3c1 1 1 2 0 3l-2 2c-2 2-8 0-13-5C3 12 1 6 3 4Z"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="icon-megaphone" viewBox="0 0 24 24"><path d="M8 8h5l8-5v18l-8-5H8Zm5 0v8M8 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4"/></symbol>
+    <symbol id="icon-video" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="15" rx="2"/><path d="m10 6 6 4.5-6 4.5Zm-4 15 3-3m9 3-3-3"/></symbol>
+    <symbol id="guide-helmet" viewBox="0 0 40 40"><path stroke="#e99000" d="m12 25 15 12V22m-12 3 11 8"/><path d="M4 23v-4A16 12 0 0 1 36 19v1H22c-4 0-4 5-9 6-4 1-9 0-9-3Z"/><circle cx="9" cy="19" r="1.7" stroke="#e99000"/><circle cx="27" cy="36" r="1.3"/></symbol>
+    <symbol id="guide-signal" viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="26" rx="2"/><path d="M12 7H8c0 3 1 5 4 5m0 3H8c0 3 1 5 4 5m0 3H8c0 3 1 5 4 5m16-21h4c0 3-1 5-4 5m0 3h4c0 3-1 5-4 5m0 3h4c0 3-1 5-4 5m-10 2v8h4v-8"/><g stroke="#e99000"><circle cx="20" cy="10" r="2.3"/><circle cx="20" cy="17" r="2.3"/><circle cx="20" cy="24" r="2.3"/></g></symbol>
+    <symbol id="guide-drink" viewBox="0 0 40 40"><path d="M17 7h6v6l2 4v15H15V17l2-4Zm0 5h6m-8 15h10"/><circle cx="20" cy="20" r="17" stroke="#e99000"/><path stroke="#e99000" d="m8 8 24 24"/></symbol>
+    <symbol id="guide-passengers" viewBox="0 0 40 40"><g stroke="#e99000"><circle cx="20" cy="7" r="5"/><path d="m18 5 4 4m0-4-4 4"/></g><circle cx="20" cy="21" r="4.5"/><circle cx="9" cy="23" r="3.3"/><circle cx="31" cy="23" r="3.3"/><path d="M13 36v-4a7 5 0 0 1 14 0v4Zm-1-7a6 5 0 0 0-9 4h8m18 0h8a6 5 0 0 0-9-4"/></symbol>
+    <symbol id="guide-storm" viewBox="0 0 40 40"><g stroke="#e99000"><path d="M13 4v21M4 9l18 12M4 21 22 9M9 5l4 3 4-3M9 24l4-3 4 3M4 13l4-1-1-4m15 5-4-1 1-4M4 17l4 1-1 4m15-5-4 1 1 4"/></g><path d="M16 20h9a3 3 0 1 0-3-3m-7 7h17a3 3 0 1 0-3-3m-14 7h11a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="guide-crossing" viewBox="0 0 40 40"><g stroke="#e99000"><path d="M19 5a1 1 0 0 1 2 0l8 12a1 1 0 0 1-1 2H12a1 1 0 0 1-1-2Z"/><path d="M20 9v4m0 3h.01"/></g><path d="M4 23h5v13H4zm9 0h5v13h-5zm9 0h5v13h-5zm9 0h5v13h-5z"/></symbol>
+    <symbol id="guide-basket" viewBox="0 0 40 40"><path d="m5 20 3 13h24l3-13M4 20h32v-5H4Zm9-5 3-9m11 9-3-9"/><path stroke="#e99000" d="M12 24v6m8-6v6m8-6v6"/></symbol>
+    <symbol id="guide-purpose" viewBox="0 0 40 40"><use href="#icon-bike" x="8" y="8" width="24" height="24"/><circle cx="20" cy="20" r="17" stroke="#e99000"/><path stroke="#e99000" d="m8 8 24 24"/></symbol>
+    <symbol id="icon-folded-map" viewBox="0 0 48 48">
+      <path fill="#ffce49" stroke="none" d="M3 15l10-4 10 4 11-4 11 4v30l-11-4-11 4-10-4-10 4Z"/>
+      <path fill="#ffe494" stroke="none" d="m13 11 10 4v30l-10-4Zm21 0 11 4v30l-11-4Z"/>
+      <path fill="#268de3" stroke="none" d="M39 14c0 7-9 14-9 14s-9-7-9-14a9 9 0 1 1 18 0Z"/>
+      <circle cx="30" cy="14" r="4.7" fill="#fff" stroke="none"/>
+    </symbol>
+    <symbol id="service-motif" viewBox="0 0 200 126">
+      <path fill="currentColor" stroke="none" d="M6 0h88l5 37ZM109 0h88l-90 37ZM0 24l96 21-65 78C13 106 26 79 42 64 19 63 3 51 0 24Zm200 0-91 21 63 78c18-18 6-43-9-59 23-4 35-17 37-40ZM105 50l44 73h-35l-10-13-9 13H60Z"/>
+    </symbol>
+    <symbol id="cycling-landscape" viewBox="0 0 400 240" preserveAspectRatio="none">
+      <path class="landscape-skyline" fill="#fdf4df" stroke="none" d="M0 76h17v36h17V87h17v25h14V63h18v18h16v25h16V83h18V66h13v31h13V81h18v35h17V72h8V49h11v23h9v42h13V73h14v34h30V82h28v27h21V68h18v19h17v22h14V68h17v22h6v65H0Z"/>
+      <path class="landscape-bridge" d="M13 139C65 25 101 29 149 140C211 8 272 32 308 139M0 139H400m-400 9h400M41 97v42m15-64v64m15-81v81m15-82v82m15-74v74m15-60v60m15-39v39m43-41v41m16-64v64m16-83v83m16-91v91m16-92v92m16-83v83m16-69v69m16-47v47" stroke="#fae9c2" stroke-width="2.5"/>
+      <path class="landscape-tower" fill="#fae9c2" stroke="none" d="m306 142 22-79h-14a10 10 0 1 1 0-20h14l6-43 9 43h14a10 10 0 1 1 0 20h-14l22 79Z"/>
+      <path d="M335 22v19m-18 8v8m10-8v8m12-8v8m11-8v8m9-8v8m-24 8v45" stroke="#fffaf0" stroke-width="2"/>
+      <path class="landscape-hills" fill="#ffd17c" stroke="none" d="M0 154c43-22 60-15 92-3 23-8 51-14 78-9 30 5 57 14 78 10 63-16 87-16 152 3v85H0Z"/>
+      <path class="landscape-field" fill="#ffe1a2" stroke="none" d="M0 142c41-8 67-3 104 11 35 13 60 12 86 3 50-18 104-21 151-4 27 10 59 20 59 20v68H0Z"/>
+      <path class="landscape-path" d="M0 174h400" stroke="#fcc555" stroke-width="6"/>
+      <path d="M32 176v-72m328 72v-72" stroke="#565550" stroke-width="2"/>
+      <path d="m27 105 5-5 5 5zm328 0 5-5 5 5z" fill="#565550" stroke="#565550"/>
+      <g transform="translate(48 163)" stroke-linecap="round"><circle cx="12" cy="-13" r="5" fill="#e5a18a" stroke="none"/><path d="m5-6 7-1 4 16-12 2Z" fill="#384768" stroke="none"/><path d="m5-3-8 8m15-8 9 2 5-5m-19 16-8 10-10 2m20-11 7 9 7 8" stroke="#c78574" stroke-width="4"/><path d="M-13 22h4m30 7 5-2" stroke="#30374e" stroke-width="3"/></g>
+      <g transform="translate(311 153)" stroke-linecap="round"><circle cx="5" cy="-12" r="5" fill="#dca38c" stroke="none"/><path d="M0-7 8-7 11 8H-3Z" fill="#294c6c" stroke="none"/><path d="m1-5-8 6 1 5m13-10 8 6 8-4" stroke="#294c6c" stroke-width="4"/><path d="m0 9-6 10-10 3m23-13 5 12 2 6" stroke="#0f8d82" stroke-width="4.5"/><path d="m-18 22 1 4m31 2h5" stroke="#30374e" stroke-width="3"/></g>
+    </symbol>
+  </svg>
+
+  <div class="device">
+    <div id="startup-screen" class="startup-screen" role="status" aria-label="지도 준비 중">
+      <img class="startup-logo" src="assets/logo.png" alt="타슈" width="105" height="56">
+      <div class="startup-landscape" aria-hidden="true">
+        <svg viewBox="0 0 400 240" preserveAspectRatio="none"><use href="#cycling-landscape"/></svg>
+        <img src="assets/service-rider.svg" alt="" width="126" height="116">
+      </div>
+    </div>
+    <main class="application" aria-label="타슈 대여소 지도" inert>
+      <div id="map" aria-label="대전 자전거 대여소 지도"></div>
+      <div class="top-fade" aria-hidden="true"></div>
+
+      <header class="overlay-header">
+        <div class="header-row">
+          <button type="button" class="circle-button menu-button" data-action="menu" aria-label="메뉴" aria-haspopup="dialog" aria-controls="main-menu" aria-expanded="false"><svg><use href="#icon-menu"/></svg></button>
+          <img class="tashu-logo" src="assets/logo.png" alt="타슈" width="105" height="56">
+          <button type="button" class="circle-button" aria-label="알림" disabled><svg><use href="#icon-bell"/></svg></button>
+        </div>
+        <button type="button" class="notice" data-action="notice" aria-haspopup="dialog" aria-controls="notice-screen"><span>타슈 Open API 설명서-23-001-공영자전거타슈대여소현황</span><svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+      </header>
+
+      <nav class="map-actions" aria-label="지도 도구">
+        <button type="button" class="simulation" data-action="simulation"><svg aria-hidden="true"><use href="#icon-simulation"/></svg><span>시뮬레이션</span></button>
+        <button type="button" class="support" data-action="report" aria-haspopup="dialog" aria-controls="report-screen"><svg aria-hidden="true"><use href="#icon-support"/></svg>민원</button>
+        <button type="button" data-action="search" aria-haspopup="dialog" aria-controls="search-screen"><svg aria-hidden="true"><use href="#icon-search"/></svg>검색</button>
+        <button type="button" disabled><svg aria-hidden="true"><use href="#icon-weather"/></svg>날씨</button>
+        <button type="button" data-action="refresh"><svg aria-hidden="true"><use href="#icon-refresh"/></svg>새로고침</button>
+        <button type="button" data-action="locate"><svg aria-hidden="true"><use href="#icon-location"/></svg>내 위치</button>
+      </nav>
+
+      <button id="rent-button" type="button" class="rent-button" data-action="rent" aria-haspopup="dialog" aria-controls="rental-safety">대여하기</button>
+      <section id="station-panel" class="station-panel" aria-labelledby="station-panel-title" hidden>
+        <div class="station-panel-art" aria-hidden="true">
+          <span class="rack"><span></span></span>
+          <span class="station-sign"><svg><use href="#icon-bike"/></svg></span>
+        </div>
+        <div class="station-panel-info">
+          <h2 id="station-panel-title" tabindex="-1"></h2>
+          <p>이용가능 <strong id="station-panel-count"></strong></p>
+        </div>
+        <button id="station-panel-details" type="button" class="station-panel-details" disabled>
+          <span class="details-plus" aria-hidden="true">+</span>자세히 보기<svg aria-hidden="true"><use href="#icon-right"/></svg>
+        </button>
+      </section>
+      <aside id="ride-recommendation" class="ride-recommendation" aria-label="가까운 반납 추천 대여소" inert>
+        <div class="ride-recommendation-header">
+          <span>반납 추천</span>
+          <span id="ride-recommendation-reward" class="ride-recommendation-reward"></span>
+          <button type="button" data-action="dismissRideRecommendation" class="ride-recommendation-close" aria-label="반납 추천 닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+        </div>
+        <button type="button" class="ride-recommendation-details" data-action="viewRideRecommendation" aria-haspopup="dialog" aria-controls="sheet">
+          <span><strong id="ride-recommendation-name"></strong><span id="ride-recommendation-distance"></span></span>
+          <svg aria-hidden="true"><use href="#icon-right"/></svg>
+        </button>
+      </aside>
+      <p id="ride-recommendation-status" class="visually-hidden" role="status"></p>
+      <div class="map-message" id="map-message" role="status" hidden></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </main>
+
+    <div id="location-loading" class="location-loading" role="status" hidden>
+      <span class="visually-hidden">현재 위치를 확인하고 있습니다.</span>
+      <span class="location-loading-disc" aria-hidden="true">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <g class="location-speed-lines" stroke="#a3a3a3" stroke-width="2.7">
+            <path d="M11 15h17m-13 5h14m-10 5h9"/>
+          </g>
+          <g transform="translate(24 56)">
+            <g class="location-wheel" stroke-width="5">
+              <circle r="19" stroke="#c7c7c7"/>
+              <path d="M-14 13a19 19 0 1 1 33-13" stroke="#292929"/>
+            </g>
+          </g>
+          <g transform="translate(95 57)">
+            <g class="location-wheel" stroke-width="5">
+              <circle r="19" stroke="#c7c7c7"/>
+              <path d="M-19 0a19 19 0 0 1 38 0" stroke="#292929"/>
+            </g>
+          </g>
+          <g stroke="#4a4949" stroke-width="2.2">
+            <path d="m43 23 7 24m32-23-2-7c6-2 5-10 1-10h-7m10 10h21l-3 12H89m-3-8h18m-13-4 2 12m5-12 1 12"/>
+          </g>
+          <path d="m39 20 12 1" stroke="#282828" stroke-width="4.5"/>
+          <g stroke="#ff9b13" stroke-width="5.3">
+            <path d="m24 56 23-17 7 21-30-4m30 4 10-5 19-31 13 33"/>
+          </g>
+          <path d="m54 60 2 7m-1 2 4-1" stroke="#555" stroke-width="2.2"/>
+        </svg>
+      </span>
+    </div>
+
+    <dialog id="main-menu" class="app-dialog drawer" aria-label="메뉴">
+      <div class="drawer-panel">
+        <header class="drawer-profile">
+          <svg class="drawer-avatar" viewBox="0 0 80 80" aria-hidden="true"><use href="#icon-profile-avatar"/></svg>
+          <h1 class="drawer-name" tabindex="-1" autofocus>사용자</h1>
+        </header>
+        <div class="drawer-shortcuts">
+          <button type="button" data-action="history"><svg aria-hidden="true"><use href="#icon-user"/></svg>이용내역</button>
+          <button type="button" data-action="payment"><svg aria-hidden="true"><use href="#icon-wallet"/></svg>결제수단</button>
+        </div>
+        <nav class="drawer-links" aria-label="서비스 메뉴">
+          <button type="button" data-action="guide"><svg aria-hidden="true"><use href="#icon-menu-guide"/></svg>이용안내</button>
+          <button type="button" data-action="bikeInfo"><svg aria-hidden="true"><use href="#icon-menu-bike"/></svg>자전거 정보</button>
+          <button type="button" data-action="customerCenter"><svg aria-hidden="true"><use href="#icon-menu-bike"/></svg>고객센터</button>
+          <button type="button" data-action="courses"><svg aria-hidden="true"><use href="#icon-menu-guide"/></svg>추천 코스</button>
+          <button type="button" data-action="insurance"><svg aria-hidden="true"><use href="#icon-menu-guide"/></svg>자전거 보험</button>
+          <button type="button" data-action="mileage" aria-haspopup="dialog" aria-controls="mileage-screen"><svg aria-hidden="true"><use href="#icon-wallet"/></svg>채워탔슈</button>
+          <button type="button" data-action="settings"><svg aria-hidden="true"><use href="#icon-menu-settings"/></svg>설정</button>
+        </nav>
+      </div>
+      <button type="button" class="drawer-dismiss" data-action="closeMenu" aria-label="메뉴 닫기"></button>
+    </dialog>
+
+    <dialog id="history-screen" class="app-dialog history-screen" aria-labelledby="history-title">
+      <header class="history-header">
+        <button type="button" data-action="closeHistory" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button>
+        <h1 id="history-title" tabindex="-1" autofocus>이용내역</h1>
+      </header>
+      <div class="history-tabs" role="tablist" aria-label="이용내역 종류">
+        <button id="ride-history-tab" type="button" role="tab" aria-selected="true" aria-controls="history-panel">운행내역</button>
+        <button id="payment-history-tab" type="button" role="tab" aria-selected="false" aria-controls="history-panel" tabindex="-1">결제내역</button>
+      </div>
+      <div id="history-panel" class="history-empty" role="tabpanel" aria-labelledby="ride-history-tab" tabindex="0">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M24 5h52a19 19 0 0 1 19 19v43a14 14 0 0 1-4 10l-14 14a14 14 0 0 1-10 4H24A19 19 0 0 1 5 76V24A19 19 0 0 1 24 5Zm45 90V80a11 11 0 0 1 11-11h15M28 28h45M28 50h45M28 72h22" fill="none" stroke="currentColor" stroke-width="7.5"/>
+        </svg>
+        <p>조회된 내역이 없어요.</p>
+      </div>
+    </dialog>
+
+    <dialog id="customer-screen" class="app-dialog service-screen" aria-labelledby="customer-title">
+      <div class="service-page">
+        <div class="service-hero" aria-hidden="true"><svg><use href="#service-motif"/></svg></div>
+        <header class="service-header">
+          <form method="dialog"><button type="submit" class="service-back" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+          <h1 id="customer-title" tabindex="-1" autofocus>고객센터</h1>
+        </header>
+        <section class="support-card" aria-labelledby="support-card-title">
+          <svg class="support-operator" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#ffc54c" stroke="none" d="M7 20a12 12 0 0 1 24 0v7c0 3 3 5 1 9H5c-2-4 2-6 2-9Z"/>
+            <path fill="#289bdc" stroke="none" d="M5 47v-5a9 9 0 0 1 9-9h10a9 9 0 0 1 9 9v5Z"/>
+            <path fill="#ffd8af" stroke="none" d="M9 22c7 0 10-5 12-7 2 4 6 6 8 7v3a10 10 0 0 1-7 9v3l-3 3-3-3v-3a10 10 0 0 1-7-9Z"/>
+            <path d="M9 24v4m20-4v4c0 3-2 4-6 4" stroke="#244161" stroke-width="4"/>
+            <path fill="#259de6" stroke="none" d="M29 3h10a7 7 0 0 1 0 14h-3l-6 4v-4a7 7 0 0 1-1-14Z"/>
+            <path d="M29 10h.1m5 0h.1m5 0h.1M24 42h2" stroke="#e7f4fb" stroke-width="2.4"/>
+          </svg>
+          <div class="support-card-copy">
+            <h2 id="support-card-title">타슈 고객센터</h2>
+            <p>(성수기 3월~11월) 07:00 ~ 24:00<br>(비수기 12월~2월) 07:00 ~ 22:00</p>
+          </div>
+          <button type="button" class="support-phone" aria-label="타슈 고객센터 전화" disabled><svg aria-hidden="true"><use href="#icon-phone"/></svg></button>
+        </section>
+        <nav class="service-list support-list" aria-label="고객센터 메뉴">
+          <button type="button" data-action="notice">공지사항<svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+          <a href="https://bike.tashu.or.kr/faqList.do" target="_blank" rel="noopener noreferrer">자주 묻는 질문<svg aria-hidden="true"><use href="#icon-right"/></svg></a>
+          <button type="button" data-action="myInquiries">나의 민원<svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+        </nav>
+      </div>
+    </dialog>
+
+    <dialog id="bike-info-screen" class="app-dialog service-screen" aria-labelledby="bike-info-title">
+      <div class="service-page bike-info-page">
+        <div class="service-hero" aria-hidden="true"><svg><use href="#service-motif"/></svg></div>
+        <header class="service-header">
+          <form method="dialog"><button type="submit" class="service-back" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+          <h1 id="bike-info-title" tabindex="-1" autofocus>자전거 정보</h1>
+        </header>
+        <img class="service-rider" src="assets/service-rider.svg" alt="">
+        <nav class="service-list" aria-label="자전거 정보 메뉴">
+          <button type="button" data-action="courses">추천코스<svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+          <button type="button" data-action="insurance">자전거 보험<svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+          <button type="button" data-action="bikeOpenApi">Open API<svg aria-hidden="true"><use href="#icon-right"/></svg></button>
+        </nav>
+      </div>
+    </dialog>
+
+    <dialog id="guide-screen" class="app-dialog guide-screen" aria-labelledby="guide-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="guide-title" tabindex="-1" autofocus>이용안내</h1>
+      </header>
+      <div class="history-tabs four-tabs" role="tablist" aria-label="이용안내 항목">
+        <button id="guide-about-tab" type="button" role="tab" aria-selected="true" aria-controls="guide-about-panel">타슈란</button>
+        <button id="guide-rent-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-rent-panel" tabindex="-1">대여</button>
+        <button id="guide-return-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-return-panel" tabindex="-1">반납</button>
+        <button id="guide-safety-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-safety-panel" tabindex="-1">안전과 약속</button>
+      </div>
+      <div class="guide-scroll">
+        <section id="guide-about-panel" class="guide-panel guide-about" role="tabpanel" aria-labelledby="guide-about-tab">
+          <img class="guide-logo" src="assets/logo.png" alt="타슈">
+          <h2>건강한, 깨끗한<br>녹색성장 자전거 도시</h2>
+          <div class="guide-buttons">
+            <a href="https://www.youtube.com/watch?v=28pVBzofKpg" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-video"/></svg>이용방법 동영상보기</a>
+            <button type="button" data-action="guideFees">이용요금 안내</button>
+          </div>
+          <p>타슈는 만 15세 이상부터 이용할 수 있어요.<br>이용 규칙을 꼭 준수해주세요.</p>
+          <div class="guide-landscape" aria-hidden="true">
+            <svg viewBox="0 0 400 240" preserveAspectRatio="none"><use href="#cycling-landscape"/></svg>
+            <img src="assets/service-rider.svg" alt="">
+          </div>
+        </section>
+        <section id="guide-rent-panel" class="guide-panel" role="tabpanel" aria-labelledby="guide-rent-tab" hidden>
+          <header class="guide-heading"><h2>자전거 대여! 따라하면 쉬워요.</h2><p>#이용 #대여 #대여는_이렇게</p></header>
+          <ol class="guide-steps">
+            <li><div class="guide-illustration"><img src="assets/util_img01.png" alt=""></div><h3>STEP 01</h3><p>자전거의 QR코드를 스캔해주세요.</p></li>
+            <li><div class="guide-illustration"><img src="assets/util_img02.png" alt=""></div><h3>STEP 02</h3><p>대여 시작 메시지와 함께 자전거의 잠금이 해제돼요.<br>잠금이 풀리지 않으면 다른 자전거를 이용하거나 고객센터에 문의해주세요.</p></li>
+            <li><div class="guide-illustration"><img src="assets/util_img03.png" alt=""></div><h3>STEP 03</h3><p>즐거운 자전거 운행!</p></li>
+          </ol>
+          <aside class="guide-tip">
+            <span class="guide-tip-label">TIP</span><h2>잠깐 자전거를 세워두고 싶나요?</h2>
+            <div class="guide-illustration"><img src="assets/util_img04.png" alt=""></div>
+            <h3>자전거의 잠금장치를 잠가주세요.</h3><p>다시 이용하고 싶을 때 앱에서 자가 잠금 해제 버튼을 누르면 잠금이 해제돼요.</p>
+          </aside>
+        </section>
+        <section id="guide-return-panel" class="guide-panel" role="tabpanel" aria-labelledby="guide-return-tab" hidden>
+          <header class="guide-heading"><h2>자전거 반납! 따라하면 쉬워요.</h2><p>#반납 #주차 #반납은_이렇게</p></header>
+          <ol class="guide-steps">
+            <li><div class="guide-illustration"><img src="assets/return_img01.png" alt=""></div><h3>STEP 01</h3><p>가까운 ‘타슈 대여소’를 찾아주세요.</p></li>
+            <li><div class="guide-illustration"><img src="assets/return_img02.png" alt=""></div><h3>STEP 02</h3><p>자전거 뒷부분의 잠금장치를 잠근 후 잠시만 기다려주세요.</p></li>
+            <li><div class="guide-illustration"><img src="assets/util_img03.png" alt=""></div><h3>STEP 03</h3><p>반납 완료 알림톡이나 문자메시지를 확인한 후 이동해주세요.</p></li>
+          </ol>
+          <aside class="guide-tip">
+            <span class="guide-tip-label">TIP</span><h2>단말기 오류나 잠금장치 고장으로<br>대여소에 반납이 안 되었나요?</h2>
+            <div class="guide-illustration">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <rect x="27" y="25" width="106" height="140" rx="12" fill="#fff" stroke="#e8e8e8"/>
+                <rect x="33" y="39" width="94" height="120" rx="8" fill="#e5e7e3" stroke="none"/>
+                <path d="m38 55 81 42m-81 9 82-49M67 44l8 109m21-108-4 106" stroke="#fff" stroke-width="5"/>
+                <circle cx="80" cy="51" r="13" fill="#2e8bec" stroke="none"/><path d="m74 51 4 4 8-8" stroke="#fff" stroke-width="2.5"/>
+                <rect x="19" y="73" width="122" height="25" rx="13" fill="#2f4a7d" stroke="none"/>
+                <text x="80" y="89" fill="#fff" stroke="none" font-size="9" font-weight="700" text-anchor="middle">↶ 앱에서 반납</text>
+              </svg>
+            </div>
+            <h3>앱에서도 반납을 할 수 있어요.</h3><p>대여소 앞에서 앱의 ‘앱에서 반납’ 버튼을 눌러 처리해주세요.</p>
+          </aside>
+        </section>
+        <section id="guide-safety-panel" class="guide-panel" role="tabpanel" aria-labelledby="guide-safety-tab" hidden>
+          <header class="guide-heading"><h2>안전 운전! 꼭 지켜주세요.</h2><p>#안전운전 #안전수칙 #꼭_지켜요</p></header>
+          <ul class="guide-safety">
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-helmet"/></svg></span><div><h3>안전모 착용!</h3><p>브레이크, 체인, 안장 높이도 확인해요.</p></div></li>
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-signal"/></svg></span><div><h3>교통법규 지키기!</h3><p>자전거도 차예요. 보행자의 안전을 위해 과속하지 않아요.</p></div></li>
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-drink"/></svg></span><div><h3>음주 운전 금지!</h3><p>잠깐의 방심이 사고를 불러와요.</p></div></li>
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-passengers"/></svg></span><div><h3>2인 이상 동반 탑승 금지!</h3><p>타슈는 1인용이에요. 함께 타면 사고 위험이 높아져요.</p></div></li>
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-storm"/></svg></span><div><h3>눈, 비, 태풍에는 이용 자제!</h3><p>길이 미끄러워 사고가 날 수 있어요. 평소보다 천천히 달려요.</p></div></li>
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-crossing"/></svg></span><div><h3>횡단보도 주행 금지!</h3><p>횡단보도에서는 자전거에서 내려서 끌고 가요.</p></div></li>
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-basket"/></svg></span><div><h3>짐받이 바구니가 너무 무겁지 않게!</h3><p>바구니에 무거운 물건을 실으면 자전거 조종이 어려워요.</p></div></li>
+            <li><span class="guide-safety-icon"><svg aria-hidden="true"><use href="#guide-purpose"/></svg></span><div><h3>타슈는 일반 생활용!</h3><p>경주, 산악등반, 자전거 묘기 등 특수한 목적으로 사용하지 않아요.</p></div></li>
+          </ul>
+          <section class="guide-promises" aria-labelledby="guide-promises-title">
+            <header><h2 id="guide-promises-title">타슈의 약속! 함께 지켜요.</h2><p>#책임 #의무 #모두_같이_지켜요</p></header>
+            <ol>
+              <li><span class="guide-check" aria-hidden="true">Check</span>보다 많은 사람들이 타슈를 이용할 수 있도록 기본 이용 시간을 지켜주세요.</li>
+              <li><span class="guide-check" aria-hidden="true">Check</span>기본 이용 시간 내에 반납하면 다시 대여해 이용할 수 있어요.</li>
+              <li><span class="guide-check" aria-hidden="true">Check</span>시설물을 고의로 훼손하거나 타슈를 분실 또는 절도하면 관련 규정에 따라 위약금이 부과돼요.</li>
+              <li><span class="guide-check" aria-hidden="true">Check</span>자전거 이용 중 위법하거나 부당한 행위로 손실과 비용이 발생하면 이용자가 부담해야 해요.</li>
+            </ol>
+          </section>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog id="mileage-screen" class="app-dialog mileage-screen" aria-labelledby="mileage-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="mileage-title" tabindex="-1" autofocus>채워탔슈</h1>
+      </header>
+      <div class="history-tabs mileage-tabs" role="tablist" aria-label="채워탔슈 탭">
+        <button id="mileage-tab-overview" type="button" role="tab" aria-selected="true" aria-controls="mileage-panel">마일리지</button>
+        <button id="mileage-tab-team" type="button" role="tab" aria-selected="false" aria-controls="mileage-panel" tabindex="-1">채움단</button>
+        <button id="mileage-tab-shop" type="button" role="tab" aria-selected="false" aria-controls="mileage-panel" tabindex="-1">굿즈샵</button>
+      </div>
+      <div id="mileage-panel" class="mileage-panel" role="tabpanel" aria-labelledby="mileage-tab-overview">
+        <section id="mileage-overview" class="mileage-overview" aria-label="내 마일리지">
+          <div class="mileage-balance-card">
+            <dl>
+              <dt>보유 마일리지</dt>
+              <dd id="mileage-balance"></dd>
+            </dl>
+            <div class="mileage-shortcuts">
+              <button type="button" data-action="convertMileage" aria-haspopup="dialog" aria-controls="mileage-conversion"><svg aria-hidden="true"><use href="#icon-refresh"/></svg>포인트 전환</button>
+              <button type="button" data-action="mileageGoods" aria-controls="mileage-panel"><svg aria-hidden="true"><use href="#icon-gift"/></svg>굿즈 구매</button>
+            </div>
+          </div>
+          <section class="mileage-history" aria-label="이용 내역">
+            <div class="mileage-filters" role="group" aria-label="내역 필터">
+              <button type="button" data-mileage-filter="all" aria-controls="mileage-entries" aria-pressed="true">전체</button>
+              <button type="button" data-mileage-filter="earned" aria-controls="mileage-entries" aria-pressed="false">적립</button>
+              <button type="button" data-mileage-filter="spent" aria-controls="mileage-entries" aria-pressed="false">사용</button>
+            </div>
+            <ul id="mileage-entries" class="mileage-entries" role="list" aria-label="포인트 내역"></ul>
+            <p id="mileage-empty" class="mileage-empty" role="status" hidden></p>
+          </section>
+          <template id="mileage-entry">
+            <li class="mileage-entry">
+              <div>
+                <strong class="mileage-entry-title"></strong>
+                <span class="mileage-entry-type"></span>
+                <time class="mileage-entry-date"></time>
+              </div>
+              <strong class="mileage-entry-points"></strong>
+            </li>
+          </template>
+        </section>
+        <section id="team-ranking" class="team-ranking" aria-labelledby="team-ranking-title" hidden>
+          <header>
+            <p class="team-ranking-period">이번 주</p>
+            <h2 id="team-ranking-title">동네별 채움 순위</h2>
+          </header>
+          <ol id="team-standings" class="team-standings" role="list" aria-label="동네별 채움 순위"></ol>
+          <template id="team-ranking-row">
+            <li class="team-rank">
+              <div class="team-rank-position"><span class="team-rank-number"></span><span class="team-rank-change"></span></div>
+              <span class="team-rank-icon" aria-hidden="true"><svg><use href="#icon-bike"/></svg></span>
+              <h3></h3>
+              <p class="team-rank-total"><strong></strong><span>대</span></p>
+            </li>
+          </template>
+        </section>
+        <section id="goods-shop" class="goods-shop" aria-label="굿즈샵" hidden>
+          <header class="shop-account">
+            <svg class="shop-avatar" viewBox="0 0 80 80" aria-hidden="true"><use href="#icon-profile-avatar"/></svg>
+            <strong id="shop-user"></strong>
+            <dl class="shop-balance">
+              <dt>보유 마일리지</dt>
+              <dd id="shop-balance"></dd>
+            </dl>
+          </header>
+          <aside class="shop-banner" aria-label="굿즈샵 광고">
+            <h2>타슈를 타고 모은 포인트,<br>굿즈로 바꿔 보세요</h2>
+            <span class="shop-banner-art" aria-hidden="true">
+              <span class="shop-banner-ticket"><svg><use href="#icon-gift"/></svg></span>
+            </span>
+          </aside>
+          <ul id="shop-products" class="shop-products" role="list" aria-label="굿즈 목록"></ul>
+          <template id="shop-product">
+            <li>
+              <button type="button" class="shop-product" aria-haspopup="dialog" aria-controls="goods-checkout">
+                <img class="shop-product-photo" alt="" loading="lazy" decoding="async">
+                <span class="shop-product-copy">
+                  <span class="shop-product-name"></span>
+                  <span class="shop-product-price"></span>
+                </span>
+              </button>
+            </li>
+          </template>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog id="mileage-conversion" class="app-dialog mileage-conversion" aria-labelledby="mileage-conversion-title">
+      <header class="history-header">
+        <h1 id="mileage-conversion-title" tabindex="-1" autofocus>포인트 전환</h1>
+        <form method="dialog"><button type="submit" aria-label="닫기"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+      </header>
+      <div class="mileage-conversion-scroll">
+        <section id="mileage-conversion-overview" class="mileage-conversion-overview" aria-label="온통대전 포인트 전환">
+          <div class="mileage-conversion-card">
+            <dl class="mileage-conversion-totals">
+              <div><dt>누적 포인트</dt><dd id="mileage-conversion-earned"></dd></div>
+              <div><dt>전환 가능 포인트</dt><dd id="mileage-conversion-eligible"></dd></div>
+            </dl>
+            <button type="button" class="mileage-conversion-primary" id="mileage-conversion-start">전환하기</button>
+          </div>
+          <section id="mileage-conversion-history" class="mileage-conversion-history" aria-labelledby="mileage-conversion-history-title">
+            <h2 id="mileage-conversion-history-title" tabindex="-1">전환 내역</h2>
+            <ul id="mileage-conversion-entries" class="mileage-entries" role="list" aria-label="포인트 전환 내역"></ul>
+            <p id="mileage-conversion-empty" class="mileage-empty" role="status" hidden>아직 전환 내역이 없어요.</p>
+          </section>
+        </section>
+        <header class="mileage-conversion-route" hidden>
+          <strong>채워탔슈 <span aria-hidden="true">→</span><span class="visually-hidden">에서</span> 온통대전</strong>
+          <p>시연용 · 1 P = 1 보람마일리지</p>
+        </header>
+        <form id="mileage-conversion-form" hidden>
+          <dl class="mileage-conversion-summary">
+            <div><dt>전환 가능 포인트</dt><dd id="mileage-conversion-available"></dd></div>
+          </dl>
+          <label for="mileage-conversion-amount">전환할 포인트</label>
+          <div class="mileage-conversion-input">
+            <input id="mileage-conversion-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="포인트 입력" aria-describedby="mileage-conversion-error">
+            <button type="button" id="mileage-conversion-all">전액 입력</button>
+          </div>
+          <p class="mileage-conversion-error" id="mileage-conversion-error" role="status" hidden></p>
+          <button type="submit" class="mileage-conversion-primary" id="mileage-conversion-next">다음</button>
+        </form>
+        <section id="mileage-conversion-review" aria-labelledby="mileage-conversion-review-title" hidden>
+          <h2 id="mileage-conversion-review-title" tabindex="-1">전환 내용 확인</h2>
+          <dl class="mileage-conversion-summary">
+            <div><dt>사용할 채워탔슈 포인트</dt><dd id="mileage-conversion-cost"></dd></div>
+            <div><dt>받을 보람마일리지</dt><dd id="mileage-conversion-receive"></dd></div>
+            <div><dt>전환 후 채워탔슈 잔액</dt><dd id="mileage-conversion-remainder"></dd></div>
+          </dl>
+          <div class="mileage-conversion-actions">
+            <button type="button" id="mileage-conversion-edit">금액 수정</button>
+            <button type="button" class="mileage-conversion-primary" id="mileage-conversion-confirm">전환하기</button>
+          </div>
+        </section>
+        <section id="mileage-conversion-result" aria-labelledby="mileage-conversion-result-title" hidden>
+          <h2 id="mileage-conversion-result-title" tabindex="-1">시연 전환 완료</h2>
+          <dl class="mileage-conversion-summary">
+            <div><dt>이번에 전환한 보람마일리지</dt><dd id="mileage-conversion-transferred"></dd></div>
+            <div><dt>시연 누적 보람마일리지</dt><dd id="mileage-conversion-total"></dd></div>
+            <div><dt>남은 채워탔슈 포인트</dt><dd id="mileage-conversion-balance"></dd></div>
+          </dl>
+          <button type="button" class="mileage-conversion-primary" id="mileage-conversion-done">전환 내역 보기</button>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog id="goods-checkout" class="app-dialog goods-checkout" aria-labelledby="goods-checkout-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="goods-checkout-title" tabindex="-1" autofocus>굿즈 교환</h1>
+      </header>
+      <div class="goods-checkout-scroll">
+        <section id="goods-checkout-details" aria-labelledby="goods-checkout-name">
+          <div class="goods-checkout-photo"><img id="goods-checkout-image" alt=""></div>
+          <div class="goods-checkout-product">
+            <h2 id="goods-checkout-name"></h2>
+            <p id="goods-checkout-description"></p>
+            <p class="goods-checkout-price" id="goods-checkout-price"></p>
+          </div>
+          <section class="goods-checkout-summary" aria-labelledby="goods-checkout-summary-title">
+            <h3 id="goods-checkout-summary-title">포인트 결제</h3>
+            <dl>
+              <div><dt>보유 마일리지</dt><dd id="goods-checkout-balance"></dd></div>
+              <div><dt>사용할 마일리지</dt><dd id="goods-checkout-cost"></dd></div>
+              <div class="goods-checkout-balance-row"><dt id="goods-checkout-remainder-label"></dt><dd id="goods-checkout-remainder"></dd></div>
+            </dl>
+          </section>
+        </section>
+        <section id="goods-checkout-receipt" class="goods-checkout-receipt" aria-labelledby="goods-checkout-complete" hidden>
+          <span class="goods-checkout-success" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+          <h2 id="goods-checkout-complete" tabindex="-1">포인트 결제 완료</h2>
+          <p id="goods-checkout-receipt-name"></p>
+          <dl>
+            <div><dt>사용 마일리지</dt><dd id="goods-checkout-receipt-cost"></dd></div>
+            <div><dt>남은 마일리지</dt><dd id="goods-checkout-receipt-balance"></dd></div>
+          </dl>
+        </section>
+        <footer class="goods-checkout-footer">
+          <button type="button" id="goods-checkout-pay">포인트로 교환하기</button>
+          <form method="dialog" id="goods-checkout-done" hidden><button type="submit">굿즈샵으로 돌아가기</button></form>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="insurance-screen" class="app-dialog insurance-screen" aria-labelledby="insurance-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="insurance-title" tabindex="-1" autofocus>자전거 보험</h1>
+      </header>
+      <div class="insurance-scroll">
+        <div class="insurance-intro">
+          <h2>대전광역시 시민을 위한 자전거보험 안내</h2>
+          <p>대전광역시는 시민이 자전거와 개인형 이동장치(PM)를 이용하다 사고를 당할 경우에 대비해 DB손해보험에 가입했습니다. 보장내용과 보험금 청구에 필요한 서류를 확인해 주세요.</p>
+        </div>
+        <section class="insurance-section" aria-labelledby="insurance-basic">
+          <h2 id="insurance-basic">기본정보</h2>
+          <dl class="insurance-basics">
+            <div><dt>보험기간</dt><dd>2026년 5월 28일 ~ 2027년 5월 27일 (1년 단위 갱신)</dd></div>
+            <div><dt>보험계약자</dt><dd>대전광역시</dd></div>
+            <div><dt>피보험자</dt><dd>대전광역시에 주소를 두고 거주하는 시민 전체 (외국인등록자 포함)</dd></div>
+            <div><dt>수익자</dt><dd>피보험자 본인 (사망 시 법정상속인)</dd></div>
+          </dl>
+        </section>
+        <section class="insurance-section" aria-labelledby="insurance-coverage">
+          <h2 id="insurance-coverage">보장내용</h2>
+          <table class="insurance-table" aria-labelledby="insurance-coverage">
+            <thead><tr><th scope="col">보장명</th><th scope="col">보험금 지급사유</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">자전거 사망, 후유장해 <em>(만 15세 미만 사망 제외)</em></th>
+                <td>자전거 또는 개인 소유 PM 교통사고로 사망 시 1,200만 원<br>사고로 3~100% 후유장해가 남은 경우 1,200만 원 한도</td>
+              </tr>
+              <tr>
+                <th scope="row">자전거상해 진단 위로금</th>
+                <td>4주 이상 치료가 필요하다는 최초 진단을 받은 경우 진단 기간에 따라 한 번 지급합니다.
+                  <ul><li>4주(28일) 이상 10만 원</li><li>5주(35일) 이상 20만 원</li><li>6주(42일) 이상 30만 원</li><li>7주(49일) 이상 40만 원</li><li>8주(56일) 이상 50만 원</li></ul>
+                  <em>※ 교통사고로 6일 이상 입원 시 입원 위로금 15만 원</em>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">자전거사고 벌금 <em>(만 14세 미만 제외)</em></th>
+                <td>운전 중 타인에게 사망이나 상해를 입혀 확정판결에 따라 벌금을 부담한 경우, 사고당 2,000만 원 한도</td>
+              </tr>
+              <tr>
+                <th scope="row">자전거사고 변호사 선임비용 <em>(만 14세 미만 제외)</em></th>
+                <td>운전 중 타인에게 사망이나 상해를 입혀 구속되거나 기소된 뒤 변호사를 선임한 경우 200만 원 한도 (약식기소 제외)</td>
+              </tr>
+              <tr>
+                <th scope="row">자전거교통사고 처리지원금 <em>(만 14세 미만 제외)</em></th>
+                <td>운전 중 타인이 사망하거나, 중대 법규 위반으로 42일 이상 진단을 받거나, 일반 교통사고로 중상해를 입은 경우 등 약관에 따른 형사합의 비용을 3,000만 원 한도에서 지원합니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="insurance-section insurance-docs" aria-labelledby="insurance-docs">
+          <h2 id="insurance-docs">보험금 지급사유별 첨부서류</h2>
+          <h3>공통서류</h3>
+          <p>보험금 청구서, 개인정보 동의서, 신분증과 통장 사본, 사고 당시 주소를 확인할 수 있는 주민등록초본, 최초 진단서와 사고 내용이 적힌 초진 진료기록을 준비해 주세요. 6일 이상 입원했다면 입퇴원확인서도 필요합니다.</p>
+          <p>미성년자는 주민등록등본, 가족관계증명서, 부모 한 분의 신분증과 통장 사본도 준비해 주세요. 청구서에는 사고 장소를 적어 주세요.</p>
+          <h3>후유장해</h3>
+          <p>치료받은 병원의 장해진단서 원본이 필요합니다. 진단서 형식과 접수 방법은 DB손해보험에 확인해 주세요.</p>
+          <h3>사망</h3>
+          <p>사망진단서와 가족관계를 확인할 수 있는 서류를 준비해 주세요. 상속인과 청구 방식에 따라 위임장 등 추가서류가 필요할 수 있습니다.</p>
+          <div class="insurance-contact">
+            <p>보험금 청구서와 지급사유별 추가서류는 대전시 공지에서 확인할 수 있습니다.</p>
+            <a class="insurance-source" href="https://www.daejeon.go.kr/bike/BikeNormalboardView.do?boardId=&amp;menuSeq=&amp;ntatcSeq=1516136794" target="_blank" rel="noopener noreferrer">대전시 공식 안내 및 청구서식</a>
+            <p class="insurance-channels">전화 <a href="tel:18997751">1899-7751</a> / 팩스 0505-137-0051<br>이메일 <a href="mailto:a18997751@hanmail.net">a18997751@hanmail.net</a></p>
+            <img src="assets/db-insurance.png" width="247" height="70" alt="DB손해보험">
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog id="courses-screen" class="app-dialog courses-screen" aria-labelledby="courses-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="courses-title" tabindex="-1" autofocus>추천코스</h1>
+      </header>
+      <div class="history-tabs" role="tablist" aria-label="추천코스 종류">
+        <button id="course-info-tab" type="button" role="tab" aria-selected="true" aria-controls="course-panel">코스정보</button>
+        <button id="featured-course-tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel" tabindex="-1">자전거 길 3선</button>
+      </div>
+      <div id="course-panel" class="course-panel" role="tabpanel" aria-labelledby="course-info-tab">
+        <div class="course-picker">
+          <div class="course-picker-box">
+            <button type="button" id="course-picker-toggle" aria-expanded="false" aria-controls="course-options"><span></span></button>
+            <div id="course-options" role="group" aria-label="코스 목록" hidden></div>
+          </div>
+        </div>
+        <article class="course-details" aria-labelledby="course-name">
+          <h2 class="course-heading"><span id="course-category" hidden></span><span id="course-name"></span></h2>
+          <p id="course-intro" class="course-intro" hidden></p>
+          <h3 id="course-trip-heading" hidden>여행코스</h3>
+          <dl class="course-facts">
+            <div><dt>코스정보</dt><dd id="course-stops"></dd></div>
+            <div><dt>총 거리</dt><dd id="course-distance"></dd></div>
+            <div><dt>소요시간</dt><dd id="course-duration"></dd></div>
+          </dl>
+          <section id="course-directions" hidden><h3>찾아가는 길</h3><p></p></section>
+          <section id="course-tips" hidden><h3>여행 TIP</h3><p></p></section>
+          <figure id="course-map" class="course-map" hidden><img alt=""></figure>
+        </article>
+      </div>
+    </dialog>
+
+    <dialog id="payment-screen" class="app-dialog payment-screen" aria-labelledby="payment-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="payment-title" tabindex="-1" autofocus>결제수단</h1>
+      </header>
+      <div class="payment-explainer">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="13" width="39" height="31" rx="3" fill="#246bc4" stroke="none"/>
+          <circle cx="24" cy="15" r="10.5" fill="#ffc52f" stroke="#ffd85e" stroke-width="2"/>
+          <path d="M18 13a6 6 0 0 1 12 1" fill="none" stroke="#eda01b" stroke-dasharray="1 2"/>
+          <path d="M4 19h39v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z" fill="#2c83de" stroke="none"/>
+          <rect x="33" y="28" width="12" height="9" rx="3" fill="#226cc6" stroke="none"/>
+          <circle cx="37.5" cy="32.5" r="1.4" fill="#ffcf41" stroke="none"/>
+        </svg>
+        <p>등록된 결제수단은 이용권 및 추가요금 등의 결제 시 사용되며, 요금이 청구되면 등록된 결제수단을 통해 <strong>비용 결제</strong>가 이루어집니다.</p>
+      </div>
+      <button type="button" class="payment-add" disabled><span aria-hidden="true">+</span>결제수단 추가</button>
+    </dialog>
+
+    <dialog id="search-screen" class="app-dialog search-screen" aria-labelledby="search-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="search-title" tabindex="-1" autofocus>대여소 검색</h1>
+      </header>
+      <form id="station-search-form" class="station-search-form" role="search">
+        <input type="search" id="station-query" placeholder="대여소명 또는 주소를 입력해주세요." aria-label="대여소명 또는 주소" enterkeyhint="search">
+        <button type="submit" aria-label="대여소 검색"><svg aria-hidden="true"><use href="#icon-search"/></svg></button>
+      </form>
+      <p id="station-search-origin" class="station-search-origin" role="status"></p>
+      <div class="station-search-scroll">
+        <p id="station-search-empty" class="station-search-empty" role="status" hidden>검색 결과가 없습니다.</p>
+        <ul id="station-search-results" class="station-search-results" aria-label="대여소 목록"></ul>
+      </div>
+      <template id="station-search-result">
+        <li><button type="button" class="station-search-row">
+          <svg class="station-search-art" aria-hidden="true"><use href="#icon-folded-map"/></svg>
+          <span class="station-search-copy"><strong></strong><span class="station-search-distance"></span></span>
+          <span class="station-search-pin"><svg aria-hidden="true"><use href="#icon-pin"/></svg></span>
+        </button></li>
+      </template>
+    </dialog>
+
+    <dialog id="report-screen" class="app-dialog report-screen" aria-labelledby="report-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="report-title" tabindex="-1" autofocus>민원 등록</h1>
+        <button type="button" class="report-phone" aria-label="타슈 고객센터 1899-2282 전화" disabled><svg aria-hidden="true"><use href="#icon-phone"/></svg></button>
+      </header>
+      <div class="report-explainer">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#2f9fec" stroke="none" d="M14 23a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v22l-9-7H22a8 8 0 0 1-8-8Z"/>
+          <path d="M23 26h15m-15 5h15" stroke="#1688d5" stroke-width="2.2"/>
+          <path fill="#ffbd57" stroke="none" d="M3 12a8 8 0 0 1 8-8h17a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H12l-9 7Z"/>
+          <path d="M16 13a3.5 3.5 0 1 1 6 2.5c-1.4 1.3-2.5 1.8-2.5 3.5m0 4.8h.05" stroke="#eb6140" stroke-width="2.5"/>
+        </svg>
+        <p>문제가 생기셨나요?<br><strong>고객센터</strong>에서 언제든 도와드릴게요.</p>
+      </div>
+      <form id="report-form">
+        <fieldset class="report-options">
+          <legend>민원 내용을 선택해주세요.</legend>
+          <div class="report-options-grid">
+            <label><input type="radio" name="report-type" value="fault">고장신고 (반납오류 등)</label>
+            <label><input type="radio" name="report-type" value="abandoned">방치신고</label>
+            <label><input type="radio" name="report-type" value="other">기타문의</label>
+            <button type="button" data-action="myInquiries">나의민원 조회</button>
+          </div>
+        </fieldset>
+      </form>
+    </dialog>
+
+    <dialog id="notice-screen" class="app-dialog notice-screen" aria-labelledby="notice-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="notice-title" tabindex="-1" autofocus>공지사항</h1>
+      </header>
+      <div class="notice-scroll">
+        <ul id="notice-list" class="notice-list" aria-label="공지 목록"></ul>
+        <nav class="notice-pages" aria-label="공지사항 페이지">
+          <button type="button" data-page="1" aria-label="1페이지" aria-current="page">1</button>
+          <button type="button" data-page="2" aria-label="2페이지">2</button>
+        </nav>
+      </div>
+      <template id="notice-row">
+        <li><a class="notice-row" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#icon-megaphone"/></svg>
+          <span><strong></strong><time></time></span>
+        </a></li>
+      </template>
+    </dialog>
+
+    <dialog id="rental-safety" class="rental-safety" aria-labelledby="rental-safety-title">
+      <h1 id="rental-safety-title" class="visually-hidden">대여 전 안전 안내</h1>
+      <ul id="rental-safety-rules" class="rental-safety-rules" aria-live="polite"></ul>
+      <template id="rental-safety-rule">
+        <li><span class="rental-rule-icon"><svg aria-hidden="true"><use/></svg></span><div><h2></h2><p></p></div></li>
+      </template>
+      <div class="rental-safety-footer">
+        <button type="button" id="rental-safety-next" autofocus>다음</button>
+        <div class="rental-page-dots" role="group" aria-label="안내 페이지">
+          <button type="button" aria-label="1번째 안내" aria-current="step"></button>
+          <button type="button" aria-label="2번째 안내"></button>
+          <button type="button" aria-label="3번째 안내"></button>
+          <button type="button" aria-label="4번째 안내"></button>
+          <button type="button" aria-label="5번째 안내"></button>
+        </div>
+        <button type="button" id="rental-safety-confirm">확인</button>
+      </div>
+    </dialog>
+
+    <dialog id="rental-camera" class="app-dialog rental-camera" aria-labelledby="rental-camera-title">
+      <video id="rental-video" autoplay muted playsinline aria-hidden="true" hidden></video>
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="rental-camera-title" tabindex="-1" autofocus>자전거 대여</h1>
+      </header>
+      <svg class="rental-camera-lock" viewBox="0 0 120 128" aria-hidden="true">
+        <path fill="#ffb649" stroke="none" d="M18 0h84a18 18 0 0 1 18 18v34a7 7 0 0 1-5 7l-2 32a38 38 0 0 1-32 34v-17a32 32 0 1 0-42 0v17A38 38 0 0 1 7 91L5 59a7 7 0 0 1-5-7V18A18 18 0 0 1 18 0Z"/>
+        <path fill="#fff" stroke="none" d="M39 110q21 16 42 0v11q-21 13-42 0Z"/>
+        <rect x="40" y="11" width="40" height="40" fill="#fff" stroke="none"/>
+        <use href="#icon-qr" x="41" y="12" width="38" height="38" stroke="#268ce9" stroke-linecap="square"/>
+      </svg>
+      <div id="rental-scan-frame" class="rental-scan-frame" aria-hidden="true"><span></span></div>
+      <div class="rental-camera-copy">
+        <p>자전거의 QR코드를 스캔해주세요.<br>대여가 진행됩니다.</p>
+        <p id="rental-camera-status" class="rental-camera-status" role="status" hidden></p>
+      </div>
+      <div class="rental-camera-controls">
+        <button type="button" id="rental-torch" aria-label="손전등" aria-pressed="false" disabled><svg aria-hidden="true"><use href="#icon-flashlight"/></svg></button>
+        <button type="button" id="rental-manual-open" aria-label="자전거 번호 입력" aria-haspopup="dialog" aria-controls="rental-manual"><svg aria-hidden="true"><use href="#icon-keyboard"/></svg></button>
+      </div>
+    </dialog>
+
+    <dialog id="rental-manual" class="app-dialog rental-manual" aria-labelledby="rental-manual-title">
+      <header class="history-header">
+        <form method="dialog"><button type="submit" aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#icon-back"/></svg></button></form>
+        <h1 id="rental-manual-title" tabindex="-1" autofocus>자전거 대여</h1>
+      </header>
+      <form id="rental-number-form" novalidate>
+        <label for="rental-bike-number">QR코드의 문자 코드를 직접 입력해 주세요.</label>
+        <svg class="rental-manual-qr" aria-hidden="true"><use href="#rental-qr-mark"/></svg>
+        <input type="text" id="rental-bike-number" placeholder="QR코드 입력" autocapitalize="characters" autocomplete="off" enterkeyhint="go" maxlength="40" required>
+        <p id="rental-number-error" role="status" hidden></p>
+        <button type="submit" class="rental-number-submit">확인</button>
+      </form>
+    </dialog>
+
+    <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-inner">
+        <button type="button" class="sheet-close" aria-label="닫기"><svg><use href="#icon-close"/></svg></button>
+        <h1 id="sheet-title"></h1>
+        <div id="sheet-body"></div>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>

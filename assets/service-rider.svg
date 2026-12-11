@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 116">
+  <defs>
+    <g id="wheel">
+      <circle r="20" fill="none" stroke="#32363c" stroke-width="3"/>
+      <circle r="17.6" fill="none" stroke="#d9dce1" stroke-width="1.1"/>
+      <path d="M0-17.5V17.5M-17.5 0h35M-12.4-12.4l24.8 24.8m-24.8 0 24.8-24.8m-28.6 5.7 32.4 13.4m-32.4 0L16.2-6.7m-22.9-9.5L6.7 16.2m-13.4 0L6.7-16.2" fill="none" stroke="#704e30" stroke-width=".4"/>
+    </g>
+  </defs>
+  <use href="#wheel" transform="translate(23 92)"/>
+  <use href="#wheel" transform="translate(102 92)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 79a21 21 0 0 1 31-5m49 3a21 21 0 0 1 33 3" stroke="#d57f0a" stroke-width="1.6"/>
+    <path d="m23 92 19-47m-3 8c5 11 15 24 27 37 3 3 8 4 12 4l24-2-23-18-7 18m14-46-8 23" stroke="#f88e09" stroke-width="4.4"/>
+    <path d="m10 49 3 13h15l9-13H10Zm2 4h22m-21 4h18m-13-8 1 13m4-13v13m5-13-1 13" stroke="#665b59" stroke-width="1" opacity=".8"/>
+    <path d="m42 46 2-6c-5-1-10-4-8-8 1-2 4-3 7-3h8m24 45h12" stroke="#4d5051" stroke-width="2.4"/>
+    <path d="M23 92h.1m78.9 0h.1" stroke="#9e581a" stroke-width="3"/>
+  </g>
+  <path d="M69 75 75 83l-6 1-8-8Z" fill="#1d303b"/>
+  <path d="M91 45c2 9-2 12-11 15l-8 4-3 16-6-1c-2-7-4-17-3-23 2-6 10-10 18-13Z" fill="#263341"/>
+  <path d="m72 93 5 4 4-3-4-6Z" fill="#f8d9c8"/>
+  <path d="m76 94 5 1 2 4-10 6-2-2Z" fill="#253545"/>
+  <path d="M94 43c4 9-1 14-8 17l-15 6 8 24-7 4c-7-11-13-20-14-30 0-6 9-13 18-17l2-6Z" fill="#354356"/>
+  <path d="m66 18 3 5 4 5 5-3-3-7Z" fill="#f7cfbc"/>
+  <path d="M60 9c5-3 11-3 13 1l1 7-3 6-4 1-4-3-3-6Z" fill="#ffe0d0"/>
+  <path d="M58 11a8 8 0 1 1 16-1l-6 1Z" fill="#14a75a"/>
+  <path d="m59 11 15-1-1 4h-7l-2-1h-3Z" fill="#223541"/>
+  <path d="m69 13 2 7" stroke="#324252" stroke-width=".9"/>
+  <path d="M75 23c11-3 16 5 18 16l2 8c-5 4-14 3-20-1l-1-13-5-3Z" fill="#2597ee"/>
+  <path d="m75 23 8 3-5 11-7-4Z" fill="#147cce"/>
+  <path d="M74 33c-3 4-8 5-13 6l-11-2-3-2 4-2 10 1 9-5Z" fill="#ffe0d0"/>
+</svg>
