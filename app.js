@@ -1157,6 +1157,7 @@ function startMap() {
   map = L.map("map", {
     minZoom: overviewZoom,
     maxZoom: 19,
+    bounceAtZoomLimits: false,
     maxBounds: [[36.16, 127.19], [36.55, 127.61]],
     maxBoundsViscosity: 0.8,
     zoomControl: false,
