@@ -36,6 +36,7 @@ const message = document.querySelector("#map-message");
 const toast = document.querySelector("#toast");
 const menuButton = document.querySelector('[data-action="menu"]');
 const mainMenu = document.querySelector("#main-menu");
+const fullscreenButton = mainMenu.querySelector('[data-action="fullscreen"]');
 const historyScreen = document.querySelector("#history-screen");
 const customerScreen = document.querySelector("#customer-screen");
 const bikeInfoScreen = document.querySelector("#bike-info-screen");
@@ -1297,6 +1298,19 @@ const actions = {
     menuButton.setAttribute("aria-expanded", "true");
   },
   closeMenu() { mainMenu.close(); },
+  async fullscreen() {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+      }
+    } catch {
+      showToast("전체 화면 모드를 전환하지 못했어요.");
+    } finally {
+      mainMenu.close();
+    }
+  },
   history() {
     selectHistoryTab(rideHistoryTab);
     openMenuScreen(historyScreen);
@@ -1426,6 +1440,10 @@ document.querySelectorAll("[data-action]").forEach(button => {
   button.addEventListener("click", () => actions[button.dataset.action]());
 });
 mainMenu.addEventListener("close", () => menuButton.setAttribute("aria-expanded", "false"));
+fullscreenButton.hidden = !document.fullscreenEnabled;
+document.addEventListener("fullscreenchange", () => {
+  fullscreenButton.querySelector("span").textContent = document.fullscreenElement ? "전체 화면 종료" : "전체 화면";
+});
 bindTabs(historyTabs, selectHistoryTab);
 bindTabs(guideTabs, selectGuideTab);
 bindTabs(mileageTabs, selectMileageTab);
