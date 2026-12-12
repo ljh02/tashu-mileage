@@ -1062,6 +1062,10 @@ function addMarker(coordinates, options, action) {
   }
 }
 
+function formatMapBikeCount(count) {
+  return count >= 30 ? "30+" : String(count);
+}
+
 function addClusters(visible, zoom) {
   const groups = new Map();
   const gridSize = 37;
@@ -1080,7 +1084,7 @@ function addClusters(visible, zoom) {
     const side = group.count === 0 ? 31 : group.count >= 10 ? 45 : 42;
     addMarker(point, {
       className: "cluster-icon",
-      html: `<span class="cluster-marker">${group.count}</span>`,
+      html: `<span class="cluster-marker">${formatMapBikeCount(group.count)}</span>`,
       iconSize: [side, side],
       iconAnchor: [side / 2, side / 2],
       label: `대여소 ${group.size}곳, 자전거 ${group.count}대 · ${availabilityLabel()}. 클릭하면 확대합니다.`
@@ -1116,7 +1120,7 @@ function addStations(visible, zoom, rebalanceStations) {
     const rewardLabel = isRebalance ? ` · 배치 필요, ${rebalanceReward}포인트` : "";
     addMarker(point, {
       className: "station-icon",
-      html: `<span class="${markerClass}${isSelected ? " is-selected" : ""}"><img src="assets/station.svg" alt=""><span class="station-brand"></span><span class="station-count">${count}</span>${reward}</span>`,
+      html: `<span class="${markerClass}${isSelected ? " is-selected" : ""}"><img src="assets/station.svg" alt=""><span class="station-brand"></span><span class="station-count">${formatMapBikeCount(count)}</span>${reward}</span>`,
       iconSize: [44, 51],
       iconAnchor: [22, 47],
       zIndexOffset: isSelected ? 200 : isRebalance ? 130 : 100,
@@ -1156,7 +1160,7 @@ function startMap() {
     return;
   }
   map = L.map("map", {
-    minZoom: overviewZoom,
+    minZoom: overviewZoom - 1,
     maxZoom: 19,
     bounceAtZoomLimits: false,
     maxBounds: [[36.16, 127.19], [36.55, 127.61]],
