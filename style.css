@@ -152,13 +152,14 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .ride-card-time strong { color: #a86108; font-variant-numeric: tabular-nums; }
 .ride-lock-help { display: grid; justify-items: start; gap: 4px; }
 .ride-lock-help button {
-  display: flex; align-items: center; justify-content: space-between; gap: 5px;
-  max-width: 100%; min-height: 32px; padding: 0 0 0 9px; border: 1px solid #7b91ab; border-radius: 18px;
-  background: #fff; color: var(--blue); font-weight: 500; text-align: left;
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  max-width: 100%; min-height: 26px; padding: 0 0 0 7px; border: 1px solid #7b91ab; border-radius: 0;
+  background: #fff; color: var(--blue); font-weight: 500; line-height: 1.15; text-align: left;
 }
+.ride-help-label { padding-block: 1px; word-break: keep-all; }
 .ride-help-action {
-  flex: none; align-self: stretch; display: grid; place-items: center; padding-inline: 7px;
-  border-radius: 16px; background: var(--blue); color: #fff; font-weight: 700;
+  flex: none; align-self: stretch; display: grid; place-items: center; padding-inline: 6px;
+  background: var(--blue); color: #fff; font-weight: 700;
 }
 .ride-card-actions {
   position: relative; display: flex;
