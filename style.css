@@ -421,7 +421,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   font-size: 4.05cqw; font-weight: 670; letter-spacing: -.03em;
 }
 .drawer-links svg { flex: none; width: 5.2cqw; height: 5.2cqw; color: #237cbc; stroke-width: 1.55; }
-.drawer-links button[hidden] { display: none; }
 .drawer-links button:disabled, .drawer-shortcuts button:disabled { cursor: default; }
 .drawer-links :is(a, button):focus-visible, .drawer-shortcuts button:focus-visible { outline-offset: -3px; }
 .drawer-links :is(a, button:enabled):active { background: #f3f3f3; }
