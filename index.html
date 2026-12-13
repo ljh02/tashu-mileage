@@ -7,10 +7,10 @@
   <title>타슈 · 시연용 프로토타입</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css?v=ride-square-panel-bike-art">
+  <link rel="stylesheet" href="style.css?v=ride-return-display">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script defer src="stations.js"></script>
-  <script defer src="app.js?v=ride-unlock-quiet"></script>
+  <script defer src="app.js?v=ride-return-display"></script>
   <script defer src="courses.js"></script>
   <script defer src="notices.js"></script>
   <script defer src="vendor/dist/jsQR.js"></script>
@@ -130,7 +130,7 @@
 
       <button id="rent-button" type="button" class="rent-button" data-action="rent" aria-haspopup="dialog" aria-controls="rental-safety">대여하기</button>
       <div id="ride-dock" class="ride-dock" hidden>
-        <button id="ride-return-button" type="button" class="ride-return-button" data-action="returnRide" aria-haspopup="dialog" aria-controls="search-screen">대여소 앞에서 앱으로 반납</button>
+        <button id="ride-return-button" type="button" class="ride-return-button" disabled>대여소 앞에서 앱으로 반납</button>
         <section class="ride-card" aria-labelledby="ride-bike-number">
           <div class="ride-card-content">
             <div class="ride-bike-preview">

@@ -129,6 +129,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   box-shadow: 0 4px 10px #192b4440; font-weight: 720;
   pointer-events: auto;
 }
+.ride-return-button:disabled { cursor: default; }
 .ride-card {
   --ride-card-gutter: 4.3cqw;
   --ride-column-gap: .8cqw;

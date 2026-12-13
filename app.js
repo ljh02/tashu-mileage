@@ -67,7 +67,7 @@ const sheetTitle = document.querySelector("#sheet-title");
 const sheetBody = document.querySelector("#sheet-body");
 const rentButton = document.querySelector("#rent-button");
 const rideDock = document.querySelector("#ride-dock");
-const rideReturnButton = document.querySelector("#ride-return-button");
+const rideReturnHelpButton = rideDock.querySelector('[data-action="rideReturnHelp"]');
 const rideElapsed = document.querySelector("#ride-elapsed");
 const simulationButton = document.querySelector('[data-action="simulation"]');
 const simulationLabel = simulationButton.querySelector("span");
@@ -830,7 +830,7 @@ function updateRideRecommendation(preferredStationId = rideRecommendation?.stati
     rideRecommendationDistance.textContent = `현재 위치에서 ${Math.round(distance)}m`;
     rideRecommendationReward.textContent = `+${rebalanceReward} P`;
   } else if (rideRecommendationPanel.contains(document.activeElement)) {
-    (rideInProgress ? rideReturnButton : rentButton).focus({ preventScroll: true });
+    (rideInProgress ? rideReturnHelpButton : rentButton).focus({ preventScroll: true });
   }
   rideRecommendationPanel.inert = !isOpen;
   rideRecommendationPanel.classList.toggle("is-open", isOpen);
@@ -1364,7 +1364,6 @@ const actions = {
     addNote("1시간 안에 반납한 뒤 다시 대여하면 추가요금 없이 이용할 수 있습니다.");
     addLink("타슈 공식 이용안내", "https://bike.tashu.or.kr/main.do#guide");
   },
-  returnRide() { openSearch(true); },
   unlockRide() { if (sheet.open) sheet.close(); },
   rideUnlockHelp() {
     showSheet("잠금장치가 열리지 않을 때");
@@ -1374,10 +1373,7 @@ const actions = {
   rideReturnHelp() {
     showSheet("잠갔는데 반납이 안 될 때");
     addNote("타슈 대여소에 자전거를 세웠다면 앱으로 반납을 진행할 수 있어요.");
-    addAction("앱으로 반납", () => {
-      sheet.close();
-      actions.returnRide();
-    }, true);
+    addAction("앱으로 반납", () => openSearch(true), true);
   },
   courses() {
     if (mainMenu.open) mainMenu.close();
