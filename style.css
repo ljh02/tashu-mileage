@@ -110,6 +110,55 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .circle-button:enabled:active, .map-actions button:enabled:active, .rent-button:active { filter: brightness(.94); }
 .circle-button:disabled, .map-actions button:disabled { cursor: default; }
 
+.application:has(.ride-dock:not([hidden])) {
+  --ride-card-height: min(clamp(198px, 54cqw, 236px), 53dvh);
+  --ride-return-height: 44px;
+  --ride-dock-gap: 10px;
+  --ride-overlay-bottom: calc(var(--ride-card-height) + var(--ride-return-height) + var(--ride-dock-gap) + 12px);
+}
+.application:has(.ride-dock:not([hidden])) .map-actions { bottom: var(--ride-overlay-bottom); }
+.application:has(.ride-dock:not([hidden])) .leaflet-bottom { bottom: var(--ride-card-height); }
+.ride-dock {
+  position: absolute; z-index: 3; inset: auto 0 0; display: grid; justify-items: center;
+  gap: var(--ride-dock-gap); pointer-events: none;
+}
+.ride-dock[hidden] { display: none; }
+.ride-return-button {
+  min-height: var(--ride-return-height); max-width: calc(100% - 32px); padding: 0 21px;
+  border: 0; border-radius: 24px; background: var(--blue); color: #fff;
+  box-shadow: 0 4px 10px #192b4440; font-size: clamp(13px, 3.75cqw, 17px); font-weight: 720;
+  pointer-events: auto;
+}
+.ride-card {
+  display: grid; align-content: space-between; gap: 7px; width: 100%; height: var(--ride-card-height);
+  padding: 12px 4.3cqw max(10px, env(safe-area-inset-bottom)); overflow: auto;
+  border-top: 1px solid #e4e9ef; border-radius: 18px 18px 0 0; background: #fff;
+  box-shadow: 0 -3px 14px #192b441a; pointer-events: auto;
+}
+.ride-card-summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.ride-bike-art {
+  display: grid; place-items: center; width: clamp(44px, 13cqw, 56px); aspect-ratio: 1;
+  border-radius: 12px; background: #fff2d4; color: #a86108;
+}
+.ride-bike-art svg { width: 65%; height: 65%; }
+.ride-bike-info h2 { margin: 0 0 2px; color: #192b44; font-size: clamp(20px, 6cqw, 26px); line-height: 1.1; }
+.ride-bike-info span, .ride-card-time span { color: #505c6a; font-size: 12px; font-weight: 650; }
+.ride-card-time { display: grid; justify-items: end; gap: 2px; margin: 0; }
+.ride-card-time strong { color: #a86108; font-size: 17px; font-variant-numeric: tabular-nums; }
+.ride-lock-help { display: grid; gap: 4px; }
+.ride-lock-help button {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  min-height: 32px; padding: 4px 10px; border: 1px solid #dce5ef; border-radius: 7px;
+  background: #f5f8fc; color: var(--blue); font-size: clamp(12px, 3.45cqw, 15px); font-weight: 650; text-align: left;
+}
+.ride-lock-help svg { flex: none; }
+.ride-card-actions { display: flex; justify-content: space-between; gap: 8px; }
+.ride-card-actions button {
+  display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 11px;
+  border: 0; border-radius: 8px; background: #eef3f9; color: var(--blue); font-size: 13px; font-weight: 720;
+}
+.ride-card-actions .ride-unlock { background: var(--blue); color: #fff; }
+
 .application:has(.station-panel:not([hidden])) .map-actions { bottom: calc(var(--station-panel-height) + 7.3cqw); }
 .application:has(.station-panel:not([hidden])) .leaflet-bottom { bottom: var(--station-panel-height); }
 .application:has(.station-panel:not([hidden])) .toast { bottom: calc(var(--station-panel-height) + 2cqw); }
@@ -215,17 +264,17 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   border-radius: 10px; padding: 9px 12px; font-size: 12px; box-shadow: 0 2px 7px #0002;
 }
 .map-message { top: 31%; background: #fff; color: #263852; }
-.toast { bottom: 19cqw; background: #232b35f5; color: #fff; text-align: center; pointer-events: none; }
+.toast { bottom: var(--ride-overlay-bottom, 19cqw); background: #232b35f5; color: #fff; text-align: center; pointer-events: none; }
 
 .ride-recommendation {
-  position: absolute; z-index: 4; inset: auto 12px 19cqw;
+  position: absolute; z-index: 4; inset: auto max(16cqw, 60px) var(--ride-overlay-bottom, 19cqw) 12px;
   padding: 8px 12px 9px; border: 1px solid #e5e8ed; border-radius: 16px;
   background: #fff; box-shadow: 0 5px 18px #192b4433;
   visibility: hidden; opacity: 0; transform: translateY(calc(100% + 19cqw));
   transition: transform 260ms ease, opacity 220ms ease, visibility 0s 260ms;
 }
 .ride-recommendation.is-open { visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s; }
-.ride-recommendation.is-open ~ .toast { bottom: calc(19cqw + 112px); }
+.ride-recommendation.is-open ~ .toast { bottom: calc(var(--ride-overlay-bottom, 19cqw) + 112px); }
 .ride-recommendation-header { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 720; color: #9d3038; }
 .ride-recommendation-reward { border-radius: 14px; padding: 4px 8px; background: #fff0e4; color: #964618; line-height: 1; }
 .ride-recommendation-close, .ride-recommendation-details {
@@ -1005,4 +1054,5 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 @media (max-height: 480px) {
   .map-actions { grid-template-columns: repeat(5, auto); }
   .map-actions .simulation { grid-column: 1 / -1; justify-self: start; }
+  .ride-recommendation { right: 12px; }
 }

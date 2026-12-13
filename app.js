@@ -66,6 +66,9 @@ const sheet = document.querySelector("#sheet");
 const sheetTitle = document.querySelector("#sheet-title");
 const sheetBody = document.querySelector("#sheet-body");
 const rentButton = document.querySelector("#rent-button");
+const rideDock = document.querySelector("#ride-dock");
+const rideReturnButton = document.querySelector("#ride-return-button");
+const rideElapsed = document.querySelector("#ride-elapsed");
 const simulationButton = document.querySelector('[data-action="simulation"]');
 const simulationLabel = simulationButton.querySelector("span");
 const refreshButton = document.querySelector('[data-action="refresh"]');
@@ -107,6 +110,8 @@ let compassHeading = null;
 let compassRequested = false;
 let selectedStation;
 let rideInProgress = false;
+let rideStartedAt;
+let rideElapsedTimer;
 let rideLocation;
 let rideLocationWatch;
 let rideRecommendation;
@@ -698,7 +703,7 @@ function clearStationSelection() {
   if (!selectedStation) return;
   selectedStation = null;
   stationPanel.hidden = true;
-  rentButton.hidden = false;
+  rentButton.hidden = rideInProgress;
   queueMarkerRender();
 }
 
@@ -825,7 +830,7 @@ function updateRideRecommendation(preferredStationId = rideRecommendation?.stati
     rideRecommendationDistance.textContent = `현재 위치에서 ${Math.round(distance)}m`;
     rideRecommendationReward.textContent = `+${rebalanceReward} P`;
   } else if (rideRecommendationPanel.contains(document.activeElement)) {
-    rentButton.focus({ preventScroll: true });
+    (rideInProgress ? rideReturnButton : rentButton).focus({ preventScroll: true });
   }
   rideRecommendationPanel.inert = !isOpen;
   rideRecommendationPanel.classList.toggle("is-open", isOpen);
@@ -866,12 +871,21 @@ function stopRideLocationWatch() {
   rideLocation = null;
 }
 
+function updateRideElapsed() {
+  if (!rideInProgress) return;
+  const minutes = Math.max(0, Math.floor((Date.now() - rideStartedAt) / 60_000));
+  rideElapsed.textContent = `${minutes}분`;
+}
+
 function startRide() {
   rideInProgress = true;
   dismissedRideStations.clear();
-  rentButton.textContent = "반납하기";
-  rentButton.setAttribute("aria-controls", "search-screen");
+  rideStartedAt = Date.now();
+  updateRideElapsed();
+  rideElapsedTimer = setInterval(updateRideElapsed, 60_000);
   clearStationSelection();
+  rentButton.hidden = true;
+  rideDock.hidden = false;
   queueMarkerRender();
   startRideLocationWatch();
   updateRideRecommendation();
@@ -1025,10 +1039,13 @@ function beginDemoRide(stationId) {
 function stopRide() {
   rideInProgress = false;
   simulationOnlyRide = false;
+  clearInterval(rideElapsedTimer);
+  const focusedRideAction = rideDock.contains(document.activeElement);
+  rideDock.hidden = true;
+  rentButton.hidden = false;
+  if (focusedRideAction) rentButton.focus({ preventScroll: true });
   stopRideLocationWatch();
   updateRideRecommendation();
-  rentButton.textContent = "대여하기";
-  rentButton.setAttribute("aria-controls", "rental-safety");
   queueMarkerRender();
 }
 
@@ -1347,6 +1364,24 @@ const actions = {
     addNote("1시간 안에 반납한 뒤 다시 대여하면 추가요금 없이 이용할 수 있습니다.");
     addLink("타슈 공식 이용안내", "https://bike.tashu.or.kr/main.do#guide");
   },
+  returnRide() { openSearch(true); },
+  unlockRide() { showToast("시연용 잠금 해제 요청을 보냈어요."); },
+  rideUnlockHelp() {
+    showSheet("잠금장치가 열리지 않을 때");
+    addNote("자전거 옆에서 잠금 해제를 다시 시도해주세요.");
+    addAction("잠금 해제 다시 시도", () => {
+      sheet.close();
+      actions.unlockRide();
+    }, true);
+  },
+  rideReturnHelp() {
+    showSheet("잠갔는데 반납이 안 될 때");
+    addNote("타슈 대여소에 자전거를 세웠다면 앱으로 반납을 진행할 수 있어요.");
+    addAction("앱으로 반납", () => {
+      sheet.close();
+      actions.returnRide();
+    }, true);
+  },
   courses() {
     if (mainMenu.open) mainMenu.close();
     openRecommendedCourses();
@@ -1477,7 +1512,7 @@ searchResults.addEventListener("click", event => {
   const station = stations.find(item => item.id === button.dataset.stationId);
   if (!station) return;
   searchScreen.close();
-  if (searchReturning) {
+  if (searchReturning || rideInProgress) {
     clearStationSelection();
     map?.setView([station.lat, station.lng], 18);
     openStation(station);
@@ -1497,5 +1532,6 @@ sheet.addEventListener("click", event => {
 revealInitialMap();
 window.setInterval(refreshVisibleStations, stationRefreshInterval);
 document.addEventListener("visibilitychange", refreshVisibleStations);
+document.addEventListener("visibilitychange", updateRideElapsed);
 window.addEventListener("pagehide", stopRideLocationWatch);
 window.addEventListener("pageshow", startRideLocationWatch);
