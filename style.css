@@ -445,6 +445,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .history-tabs button[aria-selected="true"] { border-color: var(--orange); color: #e49500; }
 .history-tabs button:focus-visible, .history-empty:focus-visible { outline-offset: -3px; }
 .history-tabs.mileage-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mileage-tabs button:focus-visible {
+  outline: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em;
+}
 .history-tabs.four-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .four-tabs button { white-space: nowrap; }
 .mileage-screen[open] { display: flex; flex-direction: column; }
