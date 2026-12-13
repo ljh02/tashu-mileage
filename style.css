@@ -131,7 +131,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .ride-card {
   --ride-bike-column: 25.3cqw;
-  --ride-column-gap: 3cqw;
+  --ride-column-gap: 1.4cqw;
   --ride-unlock-rise: 20px;
   display: grid; grid-template-rows: minmax(min-content, 1fr) auto; width: 100%; height: var(--ride-card-height);
   overflow: auto;
@@ -153,7 +153,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .ride-lock-help { display: grid; justify-items: start; gap: 4px; }
 .ride-lock-help button {
   display: flex; align-items: center; justify-content: space-between; gap: 4px;
-  max-width: 100%; min-height: 26px; padding: 0 0 0 7px; border: 1px solid #7b91ab; border-radius: 0;
+  max-width: 100%; min-height: 26px; padding: 0 0 0 7px;
+  border: 1px solid #7b91ab; border-radius: 6px; overflow: hidden;
   background: #fff; color: var(--blue); font-weight: 500; line-height: 1.15; text-align: left;
 }
 .ride-help-label { padding-block: 1px; word-break: keep-all; }
