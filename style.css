@@ -136,7 +136,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   display: grid; grid-template-rows: minmax(min-content, 1fr) auto; width: 100%; height: var(--ride-card-height);
   overflow: auto;
   border-top: 1px solid #e4e9ef; border-radius: 18px 18px 0 0; background: #fff;
-  box-shadow: 0 -3px 14px #192b441a; pointer-events: auto;
+  box-shadow: 0 -3px 14px #192b441a; font-size: 10px; pointer-events: auto;
 }
 .ride-card-content {
   display: grid; grid-template-columns: var(--ride-bike-column) minmax(0, 1fr); gap: var(--ride-column-gap);
@@ -145,9 +145,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .ride-bike-preview { position: relative; overflow: hidden; }
 .ride-bike-art { position: absolute; top: 50%; right: 4.3cqw; width: 38.5cqw; height: auto; transform: translateY(-50%); }
 .ride-card-info { display: grid; align-content: center; gap: 5px; }
-.ride-bike-info { display: flex; align-items: center; gap: 8px; }
-.ride-bike-info h2 { margin: 0; color: #22242a; font: 600 1em/1.15 system-ui, sans-serif; }
-.ride-bike-info span { padding: 2px 5px; border-radius: 4px; background: #ffce72; color: #613c09; font-weight: 700; }
+.ride-bike-info { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+.ride-bike-info h2 { margin: 0; color: #22242a; font: inherit; }
+.ride-bike-info span { padding: 2px 5px; border-radius: 4px; background: #ffce72; color: #613c09; }
 .ride-card-time { display: flex; align-items: baseline; gap: 7px; margin: 0; color: #505c6a; font-weight: 650; }
 .ride-card-time strong { color: #a86108; font-variant-numeric: tabular-nums; }
 .ride-lock-help { display: grid; justify-items: start; gap: 4px; }
