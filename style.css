@@ -296,8 +296,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   background: #fff; color: #263852;
 }
 .map-alerts {
-  position: absolute; top: calc(100% + 12px); inset-inline: 0; display: grid; gap: 12px;
-  max-width: 350px; margin-inline: auto; pointer-events: none;
+  position: absolute; top: calc(100% + 12px); inset-inline: .4cqw; display: grid; gap: 12px;
+  grid-template-columns: minmax(0, 1fr); pointer-events: none;
 }
 .toast { justify-self: center; background: #232b35f5; color: #fff; text-align: center; }
 .toast:not([hidden]), .ride-recommendation.is-open { animation: map-alert-slide-down 240ms ease-out both; }
@@ -1079,9 +1079,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 @media (min-width: 530px) {
   :root { --device-width: min(445px, calc(100dvh * .46154)); }
-}
-@media (min-height: 481px) and (max-height: 820px) {
-  .application:has(.ride-dock:not([hidden])) .map-alerts { inset-inline-end: 13cqw; }
 }
 @media (max-height: 625px) {
   .overlay-header { top: 4%; }
