@@ -451,6 +451,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .history-tabs.four-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .four-tabs button { white-space: nowrap; }
 .mileage-screen[open] { display: flex; flex-direction: column; }
+.mileage-screen:focus { outline: none; }
 .mileage-panel { flex: 1; min-height: 0; overflow: auto; }
 .mileage-overview { min-height: 100%; padding: 4.17cqw 4.17cqw 6cqw; background: #f5f7fa; }
 .mileage-balance-card {
