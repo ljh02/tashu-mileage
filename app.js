@@ -1379,13 +1379,6 @@ const actions = {
     }
   },
   dismissRideRecommendation,
-  viewRideRecommendation() {
-    if (!rideRecommendation) return;
-    const { station } = rideRecommendation;
-    dismissRideRecommendation();
-    map?.setView([station.lat, station.lng], 18);
-    openStation(station);
-  },
   report() {
     document.querySelector("#report-form").reset();
     reportScreen.showModal();
