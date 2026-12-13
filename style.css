@@ -177,7 +177,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .ride-card-actions .ride-unlock {
   position: absolute; top: calc(-1 * var(--ride-unlock-rise)); inset-inline-end: 4.3cqw;
   display: grid; place-items: center; width: clamp(44px, 12.3cqw, 50px); aspect-ratio: 1;
-  padding: 0; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; line-height: 1.1; text-align: center;
+  padding: 0; border-radius: 50%; background: var(--blue); color: #fff; line-height: 1.1; text-align: center;
 }
 
 .application:has(.station-panel:not([hidden])) .map-actions { bottom: calc(var(--station-panel-height) + 7.3cqw); }
