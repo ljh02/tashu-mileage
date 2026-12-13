@@ -130,8 +130,9 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   pointer-events: auto;
 }
 .ride-card {
-  --ride-bike-column: 25.3cqw;
-  --ride-column-gap: 1.4cqw;
+  --ride-card-gutter: 4.3cqw;
+  --ride-column-gap: .8cqw;
+  --ride-bike-column: clamp(28px, calc(100cqw - var(--ride-card-gutter) - var(--ride-column-gap) - 238px), 22cqw);
   --ride-unlock-rise: 20px;
   display: grid; grid-template-rows: minmax(min-content, 1fr) auto; width: 100%; height: var(--ride-card-height);
   overflow: auto;
@@ -140,27 +141,28 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 .ride-card-content {
   display: grid; grid-template-columns: var(--ride-bike-column) minmax(0, 1fr); gap: var(--ride-column-gap);
-  padding: 11px 4.3cqw calc(var(--ride-unlock-rise) + 2px) 0;
+  padding: 11px var(--ride-card-gutter) calc(var(--ride-unlock-rise) + 2px) 0;
 }
 .ride-bike-preview { position: relative; overflow: hidden; }
-.ride-bike-art { position: absolute; top: 50%; right: 4.3cqw; width: 38.5cqw; height: auto; transform: translateY(-50%); }
-.ride-card-info { display: grid; align-content: center; gap: 5px; }
+.ride-bike-art { position: absolute; top: 50%; right: 1cqw; width: min(38.5cqw, calc(var(--ride-bike-column) * 1.8)); height: auto; transform: translateY(-50%); }
+.ride-card-info { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 5px; }
 .ride-bike-info { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
 .ride-bike-info h2 { margin: 0; color: #22242a; font: inherit; }
 .ride-bike-info span { padding: 2px 5px; border-radius: 4px; background: #ffce72; color: #613c09; }
 .ride-card-time { display: flex; align-items: baseline; gap: 7px; margin: 0; color: #505c6a; font-weight: 650; }
 .ride-card-time strong { color: #a86108; font-variant-numeric: tabular-nums; }
-.ride-lock-help { display: grid; justify-items: start; gap: 4px; }
+.ride-lock-help { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 4px; overflow-x: auto; }
 .ride-lock-help button {
   display: flex; align-items: center; justify-content: space-between; gap: 4px;
-  max-width: 100%; min-height: 26px; padding: 0 0 0 7px;
-  border: 1px solid #7b91ab; border-radius: 6px; overflow: hidden;
+  width: max-content; min-height: 26px; padding: 0 0 0 7px;
+  border: 1px solid #7b91ab; border-radius: 14px; overflow: hidden;
   background: #fff; color: var(--blue); font-weight: 500; line-height: 1.15; text-align: left;
 }
-.ride-help-label { padding-block: 1px; word-break: keep-all; }
+.ride-lock-help button:focus-visible { outline-offset: -2px; }
+.ride-help-label { padding-block: 1px; white-space: nowrap; }
 .ride-help-action {
   flex: none; align-self: stretch; display: grid; place-items: center; padding-inline: 6px;
-  background: var(--blue); color: #fff; font-weight: 700;
+  border-radius: 999px 0 0 999px; background: var(--blue); color: #fff; font-weight: 700;
 }
 .ride-card-actions {
   position: relative; display: flex;
