@@ -1365,14 +1365,11 @@ const actions = {
     addLink("타슈 공식 이용안내", "https://bike.tashu.or.kr/main.do#guide");
   },
   returnRide() { openSearch(true); },
-  unlockRide() { showToast("시연용 잠금 해제 요청을 보냈어요."); },
+  unlockRide() { if (sheet.open) sheet.close(); },
   rideUnlockHelp() {
     showSheet("잠금장치가 열리지 않을 때");
     addNote("자전거 옆에서 잠금 해제를 다시 시도해주세요.");
-    addAction("잠금 해제 다시 시도", () => {
-      sheet.close();
-      actions.unlockRide();
-    }, true);
+    addAction("잠금 해제 다시 시도", actions.unlockRide, true);
   },
   rideReturnHelp() {
     showSheet("잠갔는데 반납이 안 될 때");
