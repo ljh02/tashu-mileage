@@ -136,11 +136,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
   box-shadow: 0 -3px 14px #192b441a; pointer-events: auto;
 }
 .ride-card-summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
-.ride-bike-art {
-  display: grid; place-items: center; width: clamp(44px, 13cqw, 56px); aspect-ratio: 1;
-  border-radius: 12px; background: #fff2d4; color: #a86108;
-}
-.ride-bike-art svg { width: 65%; height: 65%; }
+.ride-bike-art { display: block; width: clamp(58px, 18cqw, 80px); height: auto; }
 .ride-bike-info h2 { margin: 0 0 2px; color: #192b44; font-size: clamp(20px, 6cqw, 26px); line-height: 1.1; }
 .ride-bike-info span, .ride-card-time span { color: #505c6a; font-size: 12px; font-weight: 650; }
 .ride-card-time { display: grid; justify-items: end; gap: 2px; margin: 0; }
