@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=mileage-scrollbar-gutter">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script defer src="stations.js"></script>
-  <script defer src="app.js?v=goods-price-update"></script>
+  <script defer src="app.js?v=ontong-rate-2-1"></script>
   <script defer src="courses.js"></script>
   <script defer src="notices.js"></script>
   <script defer src="vendor/dist/jsQR.js"></script>
@@ -497,7 +497,7 @@
         </section>
         <header class="mileage-conversion-route" hidden>
           <strong>채워탔슈 <span aria-hidden="true">→</span><span class="visually-hidden">에서</span> 온통대전</strong>
-          <p>시연용 · 1 P = 1 보람마일리지</p>
+          <p>시연용 · 2 P = 1 보람마일리지</p>
         </header>
         <form id="mileage-conversion-form" hidden>
           <dl class="mileage-conversion-summary">
@@ -505,7 +505,7 @@
           </dl>
           <label for="mileage-conversion-amount">전환할 포인트</label>
           <div class="mileage-conversion-input">
-            <input id="mileage-conversion-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="포인트 입력" aria-describedby="mileage-conversion-error">
+            <input id="mileage-conversion-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="2 P 단위로 입력" aria-describedby="mileage-conversion-error">
             <button type="button" id="mileage-conversion-all">전액 입력</button>
           </div>
           <p class="mileage-conversion-error" id="mileage-conversion-error" role="status" hidden></p>

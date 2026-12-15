@@ -352,6 +352,10 @@ function setupMileageConversion() {
   const review = dialog.querySelector("#mileage-conversion-review");
   const result = dialog.querySelector("#mileage-conversion-result");
   const conversionKind = "ontong-conversion";
+  // 채워탔슈 2 P를 보람마일리지 1 P로 바꿔요. 현금성 전환보다 굿즈 교환이 유리하도록 정한 비율이에요.
+  const conversionRate = 2;
+  const toOntong = points => Math.floor(points / conversionRate);
+  const convertibleBalance = () => getMileageBalance() - (getMileageBalance() % conversionRate);
   let pendingPoints = 0;
 
   function showPoints(id, points) {
@@ -381,14 +385,15 @@ function setupMileageConversion() {
     const points = numeric ? Number(value.replaceAll(",", "")) : NaN;
     let message = "";
     if (balance === 0) message = "전환할 수 있는 포인트가 없어요.";
-    else if (value && (!Number.isSafeInteger(points) || points <= 0)) message = "1 P 이상의 정수로 입력해 주세요.";
+    else if (value && (!Number.isSafeInteger(points) || points <= 0)) message = `${conversionRate} P 이상의 정수로 입력해 주세요.`;
     else if (points > balance) message = "보유 포인트 이내로 입력해 주세요.";
+    else if (points % conversionRate) message = `${conversionRate} P 단위로 입력해 주세요.`;
     const valid = Boolean(value) && !message;
     error.textContent = message;
     error.hidden = !message;
     amount.setAttribute("aria-invalid", String(Boolean(value && message)));
     next.disabled = !valid;
-    all.disabled = balance === 0;
+    all.disabled = convertibleBalance() === 0;
     return valid ? points : 0;
   }
 
@@ -410,7 +415,7 @@ function setupMileageConversion() {
   });
   amount.addEventListener("input", validateAmount);
   all.addEventListener("click", () => {
-    amount.value = String(getMileageBalance());
+    amount.value = String(convertibleBalance());
     validateAmount();
     amount.focus();
   });
@@ -420,7 +425,7 @@ function setupMileageConversion() {
     pendingPoints = validateAmount();
     if (!pendingPoints) return;
     showPoints("cost", pendingPoints);
-    showPoints("receive", pendingPoints);
+    showPoints("receive", toOntong(pendingPoints));
     showPoints("remainder", getMileageBalance() - pendingPoints);
     form.hidden = true;
     review.hidden = false;
@@ -439,10 +444,10 @@ function setupMileageConversion() {
       return;
     }
     pendingPoints = 0;
-    recordMileage("온통대전 보람마일리지 전환", -points, conversionKind);
+    recordMileage(`온통대전 보람마일리지 ${formatPoints(toOntong(points))} 전환`, -points, conversionKind);
     const total = mileageEntries.reduce((sum, entry) =>
-      entry.kind === conversionKind && entry.points < 0 ? sum - entry.points : sum, 0);
-    showPoints("transferred", points);
+      entry.kind === conversionKind && entry.points < 0 ? sum + toOntong(-entry.points) : sum, 0);
+    showPoints("transferred", toOntong(points));
     showPoints("total", total);
     showPoints("balance", getMileageBalance());
     review.hidden = true;
