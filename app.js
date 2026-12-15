@@ -26,7 +26,7 @@ const simulationStandardStationId = "ST0712";
 const overviewZoom = 15;
 const detailZoom = 17;
 const stationRefreshInterval = 60_000;
-const rebalanceReward = 500;
+const rebalanceReward = 150;
 const lowStockLimit = 2;
 const rebalanceMarkerLimit = 4;
 const rideRecommendationRadius = 200;
@@ -252,8 +252,21 @@ function getMileageBalance(entries = mileageEntries) {
 }
 
 function loadMileageEntries() {
-  const startingBalance = 3600;
-  const entries = [{ title: "기본 제공 포인트", points: startingBalance, occurredAt: null }];
+  // 시연용 내역: 채움 대여소 반납 24회(24 × 150P = 3,600P)
+  const day = 24 * 60 * 60 * 1000;
+  const today = new Date().setHours(18, 30, 0, 0);
+  const recentReturns = [
+    ["어은동 한빛아파트(126동 건너편)", 1],
+    ["어은동 어은치안센터 입구", 2],
+    ["어은동 한빛아파트(126동 건너편)", 3],
+    ["만년동 행정복지센터", 5],
+    ["둔산동 가람아파트 상가", 6],
+    ["어은동 어은치안센터 입구", 8]
+  ];
+  const entries = recentReturns.map(([station, daysAgo]) =>
+    ({ title: `${station} 반납`, points: rebalanceReward, occurredAt: today - daysAgo * day }));
+  entries.push({ title: `지난달 채움 반납 ${24 - recentReturns.length}회`, points: rebalanceReward * (24 - recentReturns.length), occurredAt: null });
+  const startingBalance = getMileageBalance(entries);
   try {
     const savedBalance = sessionStorage.getItem("tashu-demo-goods-balance");
     const savedPoints = Number(savedBalance);
@@ -450,6 +463,33 @@ function setupMileageConversion() {
 
 function renderGoodsShop() {
   const products = [
+    // 1P = 1원. 반납 1회 150P, 하루 300P·월 3,000P 상한 기준으로 단계를 나눴어요.
+    // 입문(1,000~1,500P): 반납 7~10회, 상한까지 모으면 4~5일
+    {
+      name: "꿈돌이 스티커",
+      exchangePoints: 1000,
+      photo: "goods-kkumdori-stickers.png",
+      description: "꿈돌이와 꿈씨 패밀리를 담은 스티커 2종이에요. 다이어리나 휴대폰 케이스를 꾸밀 수 있어요."
+    },
+    {
+      name: "꿈돌이 볼펜",
+      exchangePoints: 1000,
+      photo: "goods-kkumdori-pen.png",
+      description: "펜 끝에 꿈돌이가 달린 다색 볼펜이에요. 수업이나 업무에서 가볍게 쓸 수 있어요."
+    },
+    {
+      name: "꿈돌이 아크릴 키링",
+      exchangePoints: 1500,
+      photo: "goods-kkumdori-keyring.png",
+      description: "로켓을 탄 꿈돌이 아크릴 키링이에요. 가방이나 열쇠에 달아 보세요."
+    },
+    {
+      name: "꿈돌이 마그넷",
+      exchangePoints: 1500,
+      photo: "goods-kkumdori-magnets.jpg",
+      description: "꿈돌이 꿈나라 마그넷이에요. 냉장고나 사무실 보드에 붙여 쓸 수 있어요."
+    },
+    // 기본(3,000~5,000P): 반납 20~34회, 1~2개월
     {
       name: "꿈돌이 반사 스티커",
       exchangePoints: 3000,
@@ -469,11 +509,31 @@ function renderGoodsShop() {
       description: "발목에 감아 착용하는 반사 밴드예요. 야간에 빛을 받으면 은색 띠가 눈에 띄어요."
     },
     {
+      name: "꿈돌이 클립 후미등",
+      exchangePoints: 5000,
+      photo: "goods-kkumdori-clip-taillight.jpg",
+      description: "가방이나 옷에 집어 쓰는 꿈돌이 후미등이에요. 밤길에 뒤에서 오는 차와 자전거에 내 위치를 알려 줘요."
+    },
+    // 중급(10,000~12,000P): 반납 67~80회, 3~4개월
+    {
       name: "꿈돌이 라이딩 물통",
       exchangePoints: 10000,
       photo: "goods-kkumdori-cycling-bottle.jpg",
       description: "노란 몸체에 꿈돌이를 담은 550mL 물통이에요. 가방에 챙겨 두고 쉬어 갈 때 한 모금 마셔보세요."
     },
+    {
+      name: "꿈돌이 에코백",
+      exchangePoints: 10000,
+      photo: "goods-kkumdori-tote.jpg",
+      description: "꿈돌이를 담은 천 에코백이에요. 타슈 바구니에 쏙 들어가는 크기예요."
+    },
+    {
+      name: "꿈돌이 텀블러",
+      exchangePoints: 12000,
+      photo: "goods-kkumdori-tumbler.jpg",
+      description: "꿈돌이를 새긴 스테인리스 텀블러예요. 일회용 컵 대신 써 보세요."
+    },
+    // 장기 목표(17,000~20,000P): 반납 114~134회, 6~7개월
     {
       name: "꿈돌이 라이딩 반장갑",
       exchangePoints: 17000,
@@ -561,21 +621,45 @@ function renderGoodsShop() {
   goodsShop.querySelector("#shop-products").append(rows);
 }
 
-function renderTeamRankings() {
-  const districts = [
-    { name: "어은·궁동", bikes: 64, previousRank: 2 },
-    { name: "둔산·용문", bikes: 57, previousRank: 1 },
-    { name: "중리·오정", bikes: 49, previousRank: 3 },
-    { name: "봉명·장대", bikes: 43, previousRank: 5 },
-    { name: "월평·만년", bikes: 38, previousRank: 4 },
-    { name: "도안·관저", bikes: 32, previousRank: 6 },
-    { name: "홍도·용전", bikes: 26, previousRank: 8 },
-    { name: "송촌·법동", bikes: 21, previousRank: 7 },
-    { name: "탄방·갈마", bikes: 18, previousRank: 9 }
-  ];
+// 시연용 이번 주 채움 대수. 두 기준의 합계는 같아요(348대).
+const teamRankings = {
+  district: {
+    label: "동네별",
+    teams: [
+      { name: "어은·궁동", bikes: 64, previousRank: 2 },
+      { name: "둔산·용문", bikes: 57, previousRank: 1 },
+      { name: "중리·오정", bikes: 49, previousRank: 3 },
+      { name: "봉명·장대", bikes: 43, previousRank: 5 },
+      { name: "월평·만년", bikes: 38, previousRank: 4 },
+      { name: "도안·관저", bikes: 32, previousRank: 6 },
+      { name: "홍도·용전", bikes: 26, previousRank: 8 },
+      { name: "송촌·법동", bikes: 21, previousRank: 7 },
+      { name: "탄방·갈마", bikes: 18, previousRank: 9 }
+    ]
+  },
+  age: {
+    label: "연령대별",
+    teams: [
+      { name: "20대", bikes: 132, previousRank: 1 },
+      { name: "30대", bikes: 71, previousRank: 2 },
+      { name: "40대", bikes: 54, previousRank: 3 },
+      { name: "10대", bikes: 38, previousRank: 5 },
+      { name: "50대", bikes: 33, previousRank: 4 },
+      { name: "60대 이상", bikes: 20, previousRank: 6 }
+    ]
+  }
+};
+const teamRankingButtons = [...document.querySelectorAll("[data-team-ranking]")];
+
+function renderTeamRankings(groupBy = "district") {
+  const { label, teams } = teamRankings[groupBy];
+  const title = `${label} 채움 순위`;
+  document.querySelector("#team-ranking-title").textContent = title;
+  document.querySelector("#team-standings").setAttribute("aria-label", title);
+  for (const button of teamRankingButtons) button.setAttribute("aria-pressed", String(button.dataset.teamRanking === groupBy));
   const rowTemplate = document.querySelector("#team-ranking-row");
   const rows = document.createDocumentFragment();
-  districts.sort((left, right) => right.bikes - left.bikes).forEach(({ name, bikes, previousRank }, index) => {
+  [...teams].sort((left, right) => right.bikes - left.bikes).forEach(({ name, bikes, previousRank }, index) => {
     const rank = index + 1;
     const movement = previousRank - rank;
     const row = rowTemplate.content.cloneNode(true);
@@ -1464,6 +1548,9 @@ for (const filter of mileageFilters) {
 updateMileageBalances();
 renderMileageHistory();
 renderTeamRankings();
+for (const button of teamRankingButtons) {
+  button.addEventListener("click", () => renderTeamRankings(button.dataset.teamRanking));
+}
 renderGoodsShop();
 searchForm.addEventListener("submit", event => {
   event.preventDefault();

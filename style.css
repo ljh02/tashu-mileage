@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color: #262626;
   background: #e6e9eb;
   font-synthesis: none;
@@ -63,6 +63,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 }
 #map { position: absolute; inset: 0; z-index: 0; background: #edf0e9; touch-action: none; }
 .leaflet-tile-pane { filter: saturate(.82) brightness(1.025); }
+.leaflet-container { font-family: inherit; }
 .leaflet-container .leaflet-control-attribution { margin: 0 0 1px; color: #34434e; font-size: clamp(9px, 2.25cqw, 11px); background: #fffffff0; padding: 0 4px; }
 .leaflet-container .leaflet-control-attribution a { color: #2e4a60; }
 .top-fade { position: absolute; inset: 0 0 auto; height: 32%; z-index: 1; pointer-events: none; background: linear-gradient(#fffdfdf0, #ffffffc4 27%, #ffffff1c 76%, transparent); }
@@ -631,6 +632,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 .team-ranking { min-height: 100%; padding: 5.5cqw 4.17cqw 5.5cqw; background: #f5f7fa; }
 .team-ranking-period { margin: 0; color: #986014; font-size: 2.9cqw; font-weight: 650; }
 .team-ranking h2 { margin: 1.55cqw 0 .85cqw; color: #212121; font-size: 5.3cqw; line-height: 1.25; letter-spacing: -.045em; }
+.team-ranking-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 3.4cqw; }
 .team-standings {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end;
   gap: 2.7cqw 2.3cqw; margin: 0; padding: 10.4cqw 0 0; list-style: none;
