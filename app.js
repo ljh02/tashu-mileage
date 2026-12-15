@@ -464,53 +464,53 @@ function setupMileageConversion() {
 function renderGoodsShop() {
   const products = [
     // 1P = 1원. 반납 1회 150P, 하루 300P·월 3,000P 상한 기준으로 단계를 나눴어요.
-    // 입문(1,000~1,500P): 반납 7~10회, 상한까지 모으면 4~5일
+    // 입문(3,000~4,000P): 반납 20~27회, 하루 상한까지 모으면 10~14일
     {
       name: "꿈돌이 스티커",
-      exchangePoints: 1000,
+      exchangePoints: 3000,
       photo: "goods-kkumdori-stickers.png",
       description: "꿈돌이와 꿈씨 패밀리를 담은 스티커 2종이에요. 다이어리나 휴대폰 케이스를 꾸밀 수 있어요."
     },
     {
       name: "꿈돌이 볼펜",
-      exchangePoints: 1000,
+      exchangePoints: 3000,
       photo: "goods-kkumdori-pen.png",
       description: "펜 끝에 꿈돌이가 달린 다색 볼펜이에요. 수업이나 업무에서 가볍게 쓸 수 있어요."
     },
     {
       name: "꿈돌이 아크릴 키링",
-      exchangePoints: 1500,
+      exchangePoints: 4000,
       photo: "goods-kkumdori-keyring.png",
       description: "로켓을 탄 꿈돌이 아크릴 키링이에요. 가방이나 열쇠에 달아 보세요."
     },
     {
       name: "꿈돌이 마그넷",
-      exchangePoints: 1500,
+      exchangePoints: 4000,
       photo: "goods-kkumdori-magnets.jpg",
       description: "꿈돌이 꿈나라 마그넷이에요. 냉장고나 사무실 보드에 붙여 쓸 수 있어요."
     },
-    // 기본(3,000~5,000P): 반납 20~34회, 1~2개월
     {
       name: "꿈돌이 반사 스티커",
-      exchangePoints: 3000,
+      exchangePoints: 4000,
       photo: "goods-kkumdori-reflective-stickers.jpg",
       description: "꿈돌이 얼굴과 자전거, 별 모양을 담은 반사 스티커예요. 개인 헬멧이나 소지품에 붙여 꾸밀 수 있어요."
     },
+    // 기본(5,000~7,000P): 반납 34~47회, 월 상한 기준 2~3개월
     {
       name: "꿈돌이 방수 안장 커버",
-      exchangePoints: 3000,
+      exchangePoints: 5000,
       photo: "goods-kkumdori-saddle-cover.jpg",
       description: "젖은 안장에 씌워 쓰는 휴대용 커버예요. 타슈를 반납할 때는 벗겨서 챙길 수 있어요."
     },
     {
       name: "꿈돌이 반사 발목 밴드",
-      exchangePoints: 5000,
+      exchangePoints: 7000,
       photo: "goods-kkumdori-ankle-band.jpg",
       description: "발목에 감아 착용하는 반사 밴드예요. 야간에 빛을 받으면 은색 띠가 눈에 띄어요."
     },
     {
       name: "꿈돌이 클립 후미등",
-      exchangePoints: 5000,
+      exchangePoints: 7000,
       photo: "goods-kkumdori-clip-taillight.jpg",
       description: "가방이나 옷에 집어 쓰는 꿈돌이 후미등이에요. 밤길에 뒤에서 오는 차와 자전거에 내 위치를 알려 줘요."
     },
