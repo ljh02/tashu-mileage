@@ -1,15 +1,12 @@
-# 채워탔슈
+# 비어있는 대여소를 채우는 시민참여형 마일리지 앱 - 채워탔슈
 
-**🏆 2026 대전교통공사 시민체감 교통 아이디어 공모전 우수상** · Team POVU
-
-대전 공영자전거 타슈를 타고 목적지에 도착했을 때, 근처에서 자전거가 가장 필요한 대여소는 어디일까요?
-**채워탔슈**는 주행 중 자전거가 부족한 대여소를 추천하고, 그곳에 반납한 이용자에게 마일리지를 지급하는 시민 참여형 자전거 재배치 서비스입니다.
-
-[프로토타입 체험하기](https://tashu-point-phi.vercel.app/) · [발표자료 PDF](docs/presentation.pdf)
+**🏆 2026 대전교통공사 시민체감 교통 아이디어 공모전 우수상**
 
 | ① 부족 대여소 확인 | ② 주행 중 반납 추천 | ③ 마일리지 적립 |
 | :---: | :---: | :---: |
 | <img src="docs/images/map.png" width="215" alt="지도에서 반납 시 150P를 받을 수 있는 대여소를 빨간색으로 표시한 화면"> | <img src="docs/images/recommendation.png" width="215" alt="현재 위치에서 186m 떨어진 반납 추천 대여소와 150P 보상 안내"> | <img src="docs/images/mileage.png" width="215" alt="반납 대여소별 150P 적립 내역과 보유 마일리지 화면"> |
+
+[프로토타입 체험하기](https://tashu-point-phi.vercel.app/) · [발표자료 PDF](docs/presentation.pdf)
 
 ## 공모전 및 프로젝트 개요
 
