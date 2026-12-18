@@ -26,6 +26,7 @@
 ## 자전거 부족 대여소 선정 기준
 
 **최근 한 달간 같은 요일·시간대의 평균 대여 건수**와 현재 대여 가능한 자전거 수를 비교하여 비율이 30% 이하면 부족 대여소로 판정
+
 <img src="docs/images/station-selection-criteria.png" width="800">
 
 ## 기대 효과
