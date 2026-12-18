@@ -132,7 +132,7 @@ def main():
             parser.error("인증키가 비어 있습니다. --live로 다시 실행한 뒤 인증키를 붙여넣고 Enter를 누르세요.")
     if api_token:
         print("인증키 입력 완료. 타슈 API 조회 모드로 실행합니다.", flush=True)
-    handler = partial(PrototypeHandler, directory=str(project_dir), api_token=api_token)
+    handler = partial(PrototypeHandler, directory=str(project_dir / "public"), api_token=api_token)
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         address = f"http://127.0.0.1:{server.server_port}/"
         print(f"Tashu prototype: {address}\nPress Ctrl+C to stop.", flush=True)
